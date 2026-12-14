@@ -1,6 +1,6 @@
 let devUrl = 'http://localhost:6150/';
-let liveUrl = 'https://api.ncrfun.com/';
-export const imageBaseUrl = devUrl;
+let liveUrl = 'https://gaming-1-0wbz.onrender.com/';
+export const imageBaseUrl = liveUrl;
 export function winnAmount(gameAmount, addCaseSetting) {
   let profit = null;
   profit = (gameAmount * addCaseSetting) / 100;

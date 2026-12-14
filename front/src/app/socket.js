@@ -1,7 +1,8 @@
 import io from "socket.io-client";
 let token = localStorage.getItem('access_token');
 let devUrl = 'http://localhost:6150';
-let liveUrl = 'https://api.ncrfun.com';
+let liveUrl = 'https://gaming-1-0wbz.onrender.com';
+
 
 const socket = io(devUrl, {
   transports: ["websocket"],

@@ -1,7 +1,7 @@
 import axios from "axios";
 let devUrl = 'http://localhost:6150/api';
-let liveUrl = 'https://api.ncrfun.com/api';
-let base_url = devUrl
+let liveUrl = 'https://gaming-1-0wbz.onrender.com/api';
+let base_url = liveUrl;
 
 export async function apiSession(endpoint, method = 'GET', data = null, headersType) {
   try {
