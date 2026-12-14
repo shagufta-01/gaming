@@ -1,0 +1,58 @@
+{
+  "name": "ludo-pannel",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.2.1",
+    "axios": "^1.6.7",
+    "bootstrap": "^5.3.3",
+    "browser-image-compression": "^2.0.2",
+    "clipboard": "^2.0.11",
+    "compressorjs": "^1.2.1",
+    "filepond": "^4.31.3",
+    "filepond-plugin-image-exif-orientation": "^1.0.11",
+    "filepond-plugin-image-preview": "^4.6.12",
+    "framer-motion": "^11.2.9",
+    "js-cookie": "^3.0.5",
+    "lodash": "^4.17.21",
+    "moment": "^2.30.1",
+    "pg-test-project": "^4.0.9",
+    "query-string": "^9.0.0",
+    "react": "^18.2.0",
+    "react-bootstrap": "^2.10.1",
+    "react-bootstrap-pagination-control": "^1.0.5",
+    "react-dom": "^18.2.0",
+    "react-filepond": "^7.1.2",
+    "react-hot-toast": "^2.4.1",
+    "react-icons": "^5.0.1",
+    "react-otp-input": "^3.1.1",
+    "react-redux": "^9.1.0",
+    "react-router-dom": "^6.22.3",
+    "react-to-print": "^2.15.1",
+    "recoil": "^0.7.7",
+    "socket.io-client": "^4.7.5",
+    "sweetalert2": "^11.10.6",
+    "vite-plugin-pwa": "^0.20.0",
+    "workbox-window": "^7.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.56",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react": "^4.2.1",
+    "eslint": "^8.56.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "vite": "^5.1.4"
+  },
+  "allowScripts": {
+    "esbuild@0.19.12": true
+  }
+}

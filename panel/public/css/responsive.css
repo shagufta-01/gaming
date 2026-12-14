@@ -1,0 +1,416 @@
+@media screen and (max-width: 991px) {
+    .login_main_section .login_img {
+        display: none;
+    }
+
+    .nav {
+        flex-wrap: nowrap;
+        overflow-x: scroll;
+        overflow-y: hidden;
+
+    }
+
+
+    /* width */
+    .nav::-webkit-scrollbar {
+        width: 2px;
+        height: 2px;
+    }
+
+    /* Track */
+    .nav::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    /* Handle */
+    .nav::-webkit-scrollbar-thumb {
+        background: #888;
+    }
+
+    /* Handle on hover */
+    .nav::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+
+    .d_flex_mobile a {
+        display: block;
+    }
+
+    .d_flex_desktop a {
+        display: none;
+    }
+
+    .d_flex_desktop {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .d_flex_desktop .mx-2 {
+        margin: 0 !important;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .contact_admin_page_inner {
+        width: 90%;
+    }
+
+    .main_content {
+        padding: 10px 0;
+    }
+
+    .game_palyer_details_card h1,
+    .page-header-title h2 {
+        font-size: 20px;
+    }
+
+    .players_details_card h3 {
+        font-size: 18px;
+    }
+
+    .user_details .user_details table tr,
+    .user_details table tr td {
+        font-size: 14px;
+    }
+
+    .user_history_details_main_tabs .nav-tabs {
+        display: grid;
+        grid-template-columns: auto auto;
+    }
+
+    .user_history_details_main_tabs .nav-tabs .nav-link {
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        margin-bottom: 6px;
+        width: 98%;
+    }
+
+    .game_palyer_details_card {
+        padding: 10px;
+    }
+
+
+    .page-header-title {
+        margin-top: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-header {
+        margin-bottom: 10px;
+    }
+
+    .players_details_card h3 {
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .game_palyer_details_card h1 {
+        margin-bottom: 15px;
+    }
+
+    .user_details table tr,
+    .user_details table tr td {
+        padding: 5px;
+        font-size: 12px;
+    }
+
+    .game_palyer_details_card h1,
+    .page-header-title h2 {
+        font-size: 18px;
+    }
+
+    .game_palyer_details_card h1,
+    .page-header-title h2 {
+        margin-bottom: 10px !important
+    }
+
+    .page-header-title .search_main_div {
+        width: 100%;
+    }
+
+    .players_details_card {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .common_table tr th,
+    .common_table tr td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    .table_action_btns a,
+    .table_action_btns button {
+        margin-right: 8px;
+    }
+
+    .modal-title h5 {
+        font-size: 18px;
+    }
+
+    .main_content .row .mb-4 {
+        margin-bottom: 10px !important;
+    }
+
+    .form-label {
+        margin-bottom: 0.3rem;
+        font-size: 14px;
+    }
+
+    .form-control {
+        font-size: 14px;
+        padding: 6px;
+    }
+
+    .website_setting_main_card h1 {
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 15px;
+    }
+
+    .website_setting_main_card {
+        padding: 10px 5px;
+        margin-bottom: 15px;
+    }
+
+    .website_setting_main_card .players_details_card {
+        margin-bottom: 10px;
+    }
+
+    .website_setting_main_card label {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .website_settings_settings table tr td:first-child {
+        width: auto;
+    }
+
+    .common_table tr th,
+    .common_table tr td {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .common_table tr th {
+        font-weight: 500;
+    }
+
+    .company_info_date_main h3,
+    .company_info_date_main h4 {
+        font-size: 16px;
+    }
+
+    .company_info_date_main p,
+    .payment_mode_details h3 {
+        font-size: 14px;
+    }
+
+    .date_voucher_first h3 {
+        font-size: 12px;
+    }
+
+    .company_info_date_main h5 {
+        font-size: 12px;
+        word-break: break-all;
+    }
+
+    .company_info_date_main h4 {
+        font-size: 12px;
+        word-break: break-all;
+    }
+
+    .payer_details_main h3 {
+        font-size: 14px;
+    }
+
+    .payer_details_main {
+        padding-bottom: 10px;
+        word-break: break-all;
+    }
+
+    .description_details_main table,
+    .description_details_main table tr td,
+    .description_details_main table tr th {
+        font-size: 10px;
+        padding: 2px;
+    }
+
+    .deposit_company_info p {
+        width: 100%;
+    }
+
+    .deposit_invoice_to_details {
+        flex-direction: column;
+    }
+
+    .deposit_invoice_to_details_inner {
+        text-align: left;
+        margin-top: 10px;
+        width: 100%;
+    }
+
+    .game_details_main_card h4 {
+        font-size: 16px;
+        margin-bottom: 0px;
+    }
+
+    .players_details_card h4 {
+        font-weight: 500;
+    }
+
+    .accordion_flex_btns {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .accordion_flex_btns span {
+        margin-bottom: 10px;
+    }
+
+    .Deposit_Invoice_main h1,
+    .deposit_invoice_to_details_inner h2 {
+        font-size: 20px;
+    }
+
+    .deposit_company_info h3 {
+        font-size: 14px;
+    }
+
+    .deposit_company_info p,
+    .deposit_company_info h4,
+    .deposit_company_info h5,
+    .deposit_invoice_to_details_inner h5 {
+        font-size: 12px;
+    }
+
+    .page-header-title a {
+        font-size: 14px;
+    }
+
+    .overview_all_btn {
+        padding: 6px 10px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .page_filter_box_main {
+        margin-bottom: 10px;
+    }
+
+    .page_filter_box_main .mt-4 {
+        margin-top: 10px !important;
+    }
+
+    .wui-side-menu .wui-side-menu-item {
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+
+    .dropdown-content .wui-side-menu-item {
+        font-size: 12px;
+        padding: 4px;
+    }
+
+    .material-symbols-outlined {
+        font-size: 20px;
+    }
+
+    .wui-side-menu-items li {
+        margin: 4px;
+    }
+
+    .dropdown-content .wui-side-menu-item .icons {
+        margin-left: 8px;
+        height: 10px;
+        width: 10px;
+        font-size: 18px;
+    }
+
+    .graph_indicators_inner h5 {
+        font-size: 10px;
+    }
+
+    .dashboard_boxes {
+        padding: 8px;
+        margin-bottom: 10px;
+    }
+
+    .chart_top_header h3 {
+        font-size: 18px;
+    }
+
+    .chart_top_header {
+        margin-bottom: 10px;
+        /* flex-direction: column;
+        align-items: flex-start; */
+    }
+
+    .chart_top_header .nav-tabs .nav-item.show .nav-link,
+    .chart_top_header .nav-tabs .nav-link {
+        border-radius: 20px;
+        margin-left: 0;
+        font-size: 12px;
+        padding: 4px 15px;
+    }
+
+    .bg_card .user_details table tr,
+    .bg_card.user_details table tr td {
+        border: 1px solid #ffffff00;
+        text-align: left;
+
+    }
+
+    .large_table .user_details table tr,
+    .large_table .user_details table tr td {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .large_table {
+        margin-bottom: 30px;
+    }
+
+    .large_table h1 {
+        font-size: 24px;
+        margin-bottom: 20px !important;
+    }
+
+    .large_table .thumbnail_img {
+        max-width: 100px;
+        width: 100px;
+    }
+
+    .mobile_header {
+        flex-direction: row;
+    }
+
+    .mobile_header h2 {
+        margin-bottom: 0 !important;
+    }
+
+    .dashboard_boxes_first_row h5 {
+        font-weight: 400;
+    }
+
+    .pagination a {
+        font-size: 10px;
+        margin: 0 1px;
+        padding: 3px 8px;
+    }
+
+    .report_flex_div {
+        width: 100%;
+    }
+
+    .total_amount_div h4 {
+        font-size: 18px;
+    }
+
+    .logo img {
+        max-width: 80px;
+    }
+}

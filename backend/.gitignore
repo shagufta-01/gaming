@@ -1,0 +1,14 @@
+node_modules
+config.env
+/node_modules
+/config.env
+./node_modules
+./config.env
+node_modules/
+.env
+.env.*
+!.env.example
+config.env
+backend/serviceAccountKey.json
+backend/googleServices.json
+backend/.git-backup/

@@ -1,0 +1,1944 @@
+/* ===== PREMIUM DARK BACKGROUND ===== */
+.premium-dark {
+    min-height: 100vh;
+    /* background: radial-gradient(circle at top, #0f2027, #000000); */
+    background-color: whitesmoke;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ===== LOGO ===== */
+.premium-logo img {
+    max-width: 100px;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+}
+
+/* ===== CARD ===== */
+.premium-card {
+    background: #EEFABD;
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 25px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow:
+        0 0 25px rgba(255, 215, 0, 0.15),
+        inset 0 0 10px rgba(255, 255, 255, 0.05);
+    border: 2px solid #263B6A;
+}
+
+/* ===== HEADER ===== */
+.premium-header h5 {
+    color: #000;
+    /* GOLD */
+    font-weight: 600;
+    letter-spacing: 1px;
+    /* text-shadow: 0 0 12px rgba(255, 215, 0, 0.9); */
+}
+
+/* ===== INPUT ===== */
+.login_input_box {
+    background: #0d0d0d;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    width: 100%;
+    padding-left: 70px;
+}
+
+.login_input_box:focus {
+    outline: none;
+    border-color: #ffd700;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+/* ===== OTP ===== */
+.premium-otp {
+    background: #0b0b0b !important;
+    border: 1px solid #444 !important;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 10px;
+    width: 42px !important;
+    height: 48px;
+    margin: 0 5px;
+}
+
+.premium-otp:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+/* ===== BUTTON ===== */
+.premium-btn {
+    width: 100%;
+    /* background: linear-gradient(135deg, #ffd700, #ffb700); */
+    background-color: #263B6A;
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 15px;
+    /* box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); */
+    transition: all 0.3s ease;
+}
+
+.premium-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.9);
+}
+
+/* ===== CHANGE NUMBER ===== */
+.change_Number_Button button {
+    background: transparent;
+    color: #000;
+    border: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ===== TIMER / RESEND ===== */
+.resend_otp_div p {
+    color: #aaa;
+    text-align: center;
+    font-size: 14px;
+}
+
+.resend_otp_div button {
+    background: none;
+    border: none;
+    color: #ffd700;
+    font-weight: 500;
+}
+
+/* ===== TERMS ===== */
+.terms_conditions_div p {
+    color: #777;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+
+
+
+/* ===============================
+   PREMIUM PROFILE PAGE (DARK GOLD)
+   =============================== */
+
+.profile_page_main_div {
+    min-height: 100vh;
+    /* background: radial-gradient(circle at top, #141414, #000 70%); */
+    background-color: whitesmoke;
+    padding: 15px;
+    color: #fff;
+}
+
+/* ===== BACK HEADER ===== */
+.pages_back_btn_div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFD700;
+    padding: 12px 15px;
+    background-color: #000;
+}
+
+.pages_back_btn_div h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.pages_back_btn_div .icon {
+    font-size: 22px;
+}
+
+/* ===== TOP PROFILE CARD ===== */
+.profile_top_div {
+    background: #6984A9;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 10px;
+    /* box-shadow:
+        0 0 25px rgba(255, 215, 0, 0.15),
+        inset 0 0 10px rgba(255, 255, 255, 0.04); */
+    border: 1px solid #263B6A;
+}
+
+.profile_details {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user_profile_img img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 2px solid #FFD700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+}
+
+/* ===== NAME / PHONE ===== */
+.user_profile_top h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.username {
+    color: #FFD700;
+    font-weight: 600;
+}
+
+.username_edit_input {
+    background: #0c0c0c;
+    border: 1px solid #FFD700;
+    color: #FFD700;
+    border-radius: 8px;
+    padding: 5px 8px;
+}
+
+.username_edit_icon {
+    color: #000;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+/* ===== WON / GAMES ===== */
+.profile_coin_main_div {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.profile_coin_main_single {
+    flex: 1;
+    background: #6984A9;
+    border-radius: 16px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.15);
+}
+
+.profile_coin_main_single h4 {
+    color: #FFD700;
+    font-size: 20px;
+    margin: 0;
+}
+
+.profile_coin_main_single h5 {
+    color: #fff;
+    font-size: 13px;
+    margin: 0;
+}
+
+.profile_coin_main_single img {
+    width: 40px;
+}
+
+/* ===== KYC BOX ===== */
+.profile_KYC_box_main {
+    margin-top: 18px;
+    /* background: linear-gradient(135deg, #111, #1a1a1a); */
+    background-color: #263B6A;
+    border-radius: 16px;
+    padding: 15px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.profile_KYC_box_inner h4 {
+    color: #FFD700;
+    margin-bottom: 4px;
+}
+
+.profile_KYC_box_inner h5 {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.compl_btn span {
+    /* background: linear-gradient(135deg, #FFD700, #FFB703); */
+    color: #000;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ===== LINK LIST ===== */
+.profile_page_link_box_main {
+    margin-top: 20px;
+}
+
+.profile_page_link_box_single {
+    background: white;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.9);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.12);
+}
+
+.profile_page_link_box_single a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.profile_page_link_box_single h6 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.icons_box {
+    background: #A0D585;
+    padding: 8px;
+    border-radius: 10px;
+    margin-right: 10px;
+}
+
+.icons_box .icon {
+    color: #000;
+    font-size: 18px;
+}
+
+.arrow_icon {
+    color: #FFD700;
+}
+
+/* ===== LOGOUT SPECIAL ===== */
+.profile_page_link_box_single:last-child {
+    border-color: rgba(255, 80, 80, 0.6);
+}
+
+.profile_page_link_box_single:last-child .icons_box {
+    background: rgba(255, 80, 80, 0.15);
+}
+
+.profile_page_link_box_single:last-child h6,
+.profile_page_link_box_single:last-child .icon,
+.profile_page_link_box_single:last-child .arrow_icon {
+    color: #ff5c5c;
+}
+
+/* ===== MODAL ===== */
+.modal_overlay {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+.modal_container {
+    background: #0f0f0f;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+.modal_header {
+    color: #FFD700;
+    font-weight: 600;
+}
+
+.modal_button.btn_complete {
+    background: linear-gradient(135deg, #FFD700, #FFB703);
+    color: #000;
+}
+
+.modal_button.btn_notnow {
+    background: transparent;
+    border: 1px solid #FFD700;
+    color: #FFD700;
+}
+
+/* ================= ROOT THEME ================= */
+:root {
+    --bg-dark: #0b0f1a;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --gold: #ffd700;
+    --gold-soft: #ffb703;
+    --emerald: #00ffb3;
+    --text-light: #eaeaea;
+    --text-muted: #a0a0a0;
+    --primary: #16c784;
+    --secondary: #7c4dff;
+    --dark-bg: #0f172a;
+    --card-bg: #111827;
+    --border-color: #d0820f;
+    --text-light: #e5e7eb;
+    --text-muted: #9ca3af;
+    --danger: #ef4444;
+
+}
+
+/* ================= PAGE BACKGROUND ================= */
+/* .landing_page_main.other_page_main {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, rgba(255, 215, 0, 0.08), transparent 40%),
+        linear-gradient(180deg, #050814, #0b0f1a);
+    padding: 20px 14px 80px;
+    color: var(--text-light);
+} */
+
+/* ================= PAGE HEADING ================= */
+.page_heading_div h2 {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: left;
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.8);
+}
+
+/* ================= GLASS CARD ================= */
+.support_main_box.wallet_page_box {
+    background: #263B6A;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 8px;
+    border: 1px solid #000;
+    /* box-shadow:
+        inset 0 0 25px rgba(255, 255, 255, 0.05),
+        0 15px 40px rgba(0, 0, 0, 0.6); */
+    margin-bottom: 22px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* subtle shine */
+.support_main_box.wallet_page_box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg,
+            transparent,
+            rgba(255, 255, 255, 0.08),
+            transparent);
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* ================= WALLET LAYOUT ================= */
+.wallet_box_main_inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.wallet_box_sub_inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* ================= ICON GLASS CIRCLE ================= */
+.user_other_details_img_box {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.15);
+}
+
+.user_other_details_img_box img {
+    width: 38px;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.6));
+}
+
+/* ================= TEXT ================= */
+.user_other_details_box h4 {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.user_other_details_box h5 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 10px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+/* ================= BUTTON ================= */
+.wallet_page_btns a {
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #000;
+    /* background: linear-gradient(135deg, var(--gold), var(--gold-soft)); */
+    /* box-shadow:
+        0 6px 20px rgba(255, 215, 0, 0.5),
+        inset 0 0 10px rgba(255, 255, 255, 0.4); */
+    background-color: #EEFABD;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wallet_page_btns a:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+        0 10px 30px rgba(255, 215, 0, 0.8),
+        inset 0 0 14px rgba(255, 255, 255, 0.6);
+}
+
+/* ================= ICON ================= */
+.wallet_page_btns .icons {
+    font-size: 18px;
+}
+
+/* ================= DESCRIPTION ================= */
+.wallet_page_box p {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ================= DIFFERENT COLOR TINT ================= */
+.bg_one {
+    background: linear-gradient(135deg,
+            rgba(255, 215, 0, 0.25),
+            rgba(255, 183, 3, 0.15));
+}
+
+.bg_two {
+    background: linear-gradient(135deg,
+            rgba(0, 255, 179, 0.25),
+            rgba(0, 180, 140, 0.15));
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 480px) {
+    .wallet_box_main_inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .wallet_page_btns {
+        width: 100%;
+    }
+
+    .wallet_page_btns a {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+
+/* ================= THEME ================= */
+/* :root {
+    --bg-dark: #070b16;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --gold: #ffd700;
+    --gold-soft: #ffb703;
+    --emerald: #00ffb3;
+    --danger: #ff4d4f;
+    --text-light: #f1f1f1;
+    --text-muted: #a6a6a6;
+} */
+
+/* ================= PAGE BACKGROUND ================= */
+.landing_page_main.other_page_main {
+    min-height: 100vh;
+    /* background:
+        radial-gradient(circle at top, rgba(255, 215, 0, 0.1), transparent 40%),
+        linear-gradient(180deg, #050814, #0b0f1a); */
+    background-color: whitesmoke;
+    padding: 18px 14px 90px;
+    color: var(--text-light);
+}
+
+/* ================= HEADING ================= */
+.page_heading_div {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.page_heading_div h2 {
+    color: #263B6A;
+    font-weight: 700;
+    letter-spacing: 1px;
+    /* text-shadow: 0 0 14px rgba(255, 215, 0, 0.9); */
+}
+
+.page_heading_div p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* ================= GLASS CARD ================= */
+.add_balance_amount_main_div,
+.pay_now_main_box {
+    background: #263B6A;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 22px;
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        inset 0 0 25px rgba(255, 255, 255, 0.05),
+        0 15px 40px rgba(0, 0, 0, 0.65);
+    padding: 18px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.add_balance_amount_main_div::before,
+.pay_now_main_box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg,
+            transparent,
+            rgba(255, 255, 255, 0.07),
+            transparent);
+    pointer-events: none;
+}
+
+/* ================= AMOUNT INPUT ================= */
+.choose_aamount_div_main label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.amount_input_div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.amount_input_div input {
+    background: transparent !important;
+    border: none !important;
+    color: var(--gold) !important;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.amount_input_div input::placeholder {
+    color: #ccc;
+}
+
+.amount_input_div .rk_coin {
+    width: 26px;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
+}
+
+/* ================= BUTTONS ================= */
+.add_amount_next_btn {
+    margin-top: 14px;
+}
+
+.add_amount_next_btn button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 16px;
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    /* background: linear-gradient(135deg, var(--gold), var(--gold-soft)); */
+    background-color: #EEFABD;
+    color: #000;
+    /* box-shadow:
+        0 8px 25px rgba(255, 215, 0, 0.6),
+        inset 0 0 12px rgba(255, 255, 255, 0.4); */
+    transition: all 0.3s ease;
+}
+
+.add_amount_next_btn button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+        0 12px 35px rgba(255, 215, 0, 0.9),
+        inset 0 0 16px rgba(255, 255, 255, 0.6);
+}
+
+.add_amount_next_btn button:disabled {
+    opacity: 0.4;
+    box-shadow: none;
+}
+
+/* ================= KYC WARNING ================= */
+.kyc-warning {
+    background: rgba(255, 77, 79, 0.12);
+    border: 1px solid rgba(255, 77, 79, 0.4);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+}
+
+.kyc-warning a {
+    color: var(--danger);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.kyc-warning a p {
+    margin-bottom: 0;
+}
+
+/* ================= TABS ================= */
+.nav-tabs {
+    border-bottom: none;
+    margin-bottom: 16px;
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    font-weight: 600;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--gold);
+    background: rgba(255, 215, 0, 0.12);
+    border-radius: 12px;
+    box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+/* ================= QR / UPI ================= */
+.scanner_code_main_div img {
+    max-width: 160px;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+}
+
+.upi_id_div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.upi_id_div p {
+    font-size: 13px;
+    color: gold;
+    word-break: break-all;
+}
+
+.upi_id_div button {
+    background: rgba(0, 255, 179, 0.2);
+    border: none;
+    color: gold;
+    border-radius: 10px;
+    padding: 6px 8px;
+}
+
+/* ================= IMPS DETAILS ================= */
+.IMPS_details_inner {
+    background: #6984A9;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.IMPS_details_inner h3 {
+    font-size: 12px;
+    color: #fff;
+}
+
+.IMPS_details_inner h4 {
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* ================= INPUTS (MANUAL) ================= */
+.commaon_input_box {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: black;
+}
+
+/* ================= DEPOSIT BUTTON ================= */
+.btn-primary {
+    border: none;
+    color: #000;
+    width: 150px;
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-weight: 600;
+    /* box-shadow: 0 6px 22px rgba(0, 255, 179, 0.6); */
+    background-color: #EEFABD;
+}
+
+/* ================= WARNING BANNER ================= */
+.banner-message {
+    background: rgba(255, 77, 80, 0.403);
+    border: 1px solid rgba(255, 77, 79, 0.4);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.banner-message p {
+    font-size: 13px;
+    color: #000;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 480px) {
+    .scanner_code_main_div img {
+        max-width: 130px;
+    }
+}
+
+
+
+/* =========================
+   GLOBAL WITHDRAWAL THEME
+========================= */
+
+
+
+/* Page Wrapper */
+.landing_page_main {
+    /* background: linear-gradient(180deg, #0b1220, #020617); */
+    background-color: whitesmoke;
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-light);
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+.common_input_box {
+    background: #020617;
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.common_input_box::placeholder {
+    color: var(--text-muted);
+}
+
+.common_input_box:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(22, 199, 132, 0.2);
+    outline: none;
+}
+
+/* =========================
+   WITHDRAW OPTION CARDS
+========================= */
+
+.Withdrawal_Option_main_box {
+    margin-top: 16px;
+}
+
+.support_main_box {
+    background: linear-gradient(145deg, #020617, #020617);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.support_main_box:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(22, 199, 132, 0.15);
+}
+
+.wallet_box_main_inner {
+    display: flex;
+    /* align-items: left; */
+    gap: 14px;
+}
+
+/* Icon Box */
+.user_other_details_img_box {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user_other_details_img_box .icons {
+    font-size: 24px;
+    color: #fff;
+}
+
+/* Title */
+.user_other_details_box h4 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Option List */
+.wallet_box_main ul {
+    margin-top: 10px;
+    padding-left: 18px;
+}
+
+.wallet_box_main ul li {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+/* Disabled State */
+.Withdrawal_Option_main_box.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.Bank_transfer_details_main_div {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.Bank_transfer_details_main_div h3 {
+    font-size: 18px;
+    margin-bottom: 14px;
+    color: var(--secondary);
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* =========================
+   WITHDRAW BUTTON
+========================= */
+
+.withdrawal_button_div {
+    margin-top: 20px;
+}
+
+.withdrawal_button_div button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.withdrawal_button_div button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(124, 77, 255, 0.35);
+}
+
+.withdrawal_button_div button:disabled {
+    background: #334155;
+    cursor: not-allowed;
+}
+
+/* =========================
+   QR UPLOAD
+========================= */
+
+.qr-upload-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.qr-upload-label {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 12px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.qr-upload-label:hover {
+    opacity: 0.9;
+}
+
+.qr-progress {
+    font-size: 13px;
+    color: var(--primary);
+}
+
+/* QR Preview */
+.qr-preview {
+    margin-top: 12px;
+}
+
+.qr-preview-img {
+    max-width: 160px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+/* =========================
+   KYC MESSAGE
+========================= */
+
+.comp_kyc_div {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+}
+
+.pending_kyc_div {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+/* =========================
+   SITE MESSAGE
+========================= */
+
+.site_message_main {
+    background: #EEFABD;
+    border: 1px solid #000;
+    padding: 12px;
+    margin-top: 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #000;
+    /* box-shadow: 0 0 12px rgba(1, 1, 1, 0.7);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border); */
+    /* */
+}
+
+/* .site_message_main_height {
+    min-height: 136px;
+} */
+
+/* Page BG */
+.lux_refer_page {
+    min-height: 100vh;
+    /* background: radial-gradient(circle at top, #111827, #000); */
+    background-color: whitesmoke;
+    padding: 16px;
+    color: #000;
+}
+
+/* Header */
+.lux_header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.lux_header button {
+    background: transparent;
+    border: none;
+    color: #263B6A;
+    font-size: 22px;
+}
+
+.lux_header h2 {
+    font-size: 20px;
+    letter-spacing: 1px;
+    /* background: linear-gradient(90deg, #facc15, #eab308);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; */
+}
+
+/* Glass Card */
+.lux_glass_card {
+    background: #A0D585;
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 22px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.15);
+    text-align: center;
+}
+
+.lux_glass_card img {
+    max-width: 160px;
+    margin-bottom: 12px;
+}
+
+.lux_glass_card h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.lux_glass_card span {
+    color: red;
+    font-weight: bold;
+}
+
+/* Referral Link */
+.lux_ref_link {
+    margin: 18px 0;
+    padding: 14px;
+    border-radius: 16px;
+    cursor: pointer;
+    background: #263B6A;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.6);
+}
+
+/* Share Buttons */
+.lux_share_btns {
+    display: flex;
+    gap: 12px;
+}
+
+.gold_btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    font-weight: bold;
+    background: #263B6A;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.gold_btn.outline {
+    background: transparent;
+    border: 1px solid #263B6A;
+    color: #263B6A;
+}
+
+/* Stats */
+.lux_stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+    margin-bottom: 30px;
+}
+
+.lux_stat_card {
+    background: #263B6A;
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 16px;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.lux_stat_card svg {
+    font-size: 26px;
+    color: gold;
+}
+
+.lux_stat_card h4 {
+    margin-top: 10px;
+    font-size: 15px;
+    color: #fff;
+}
+
+.lux_stat_card p {
+    margin-bottom: 0;
+    color: #fff;
+
+}
+
+/* History */
+.lux_history {
+    margin-top: 22px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 16px;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+}
+
+.lux_history h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: gold;
+}
+
+.lux_history_row {
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    /* gap: 10px; */
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(255, 215, 0, 0.25);
+}
+
+.lux_history_row h4 {
+    font-size: 14px;
+    color: gold;
+    font-weight: bold;
+}
+
+.lux_history_row p {
+    font-size: 10px;
+    margin-bottom: 0;
+}
+
+.lux_history_row .gold_text {
+    white-space: nowrap;
+}
+
+.gold_text {
+    color: gold;
+    font-weight: bold;
+}
+
+
+/* ================= ROOT THEME ================= */
+
+/* ================= PAGE BACK BUTTON ================= */
+.pages_back_btn_div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: linear-gradient(145deg, #000, #111);
+    color: var(--gold);
+    border-bottom: 1px solid var(--glass-border);
+    cursor: pointer;
+}
+
+.pages_back_btn_div h2 {
+    font-size: 20px;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.pages_back_btn_div .icon {
+    font-size: 26px;
+    filter: drop-shadow(0 0 6px var(--gold));
+}
+
+/* ================= PAGE BACKGROUND ================= */
+/* .other_page_main {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1a1a1a, #000 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} */
+
+/* ================= GLASS CARD ================= */
+.support_page_img_main_div_outer {
+    width: 92%;
+    max-width: 420px;
+    margin: auto;
+    background: white;
+    /* backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px); */
+    border-radius: 8px;
+    border: 1px solid #000;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.15),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+    padding: 28px 20px;
+}
+
+/* ================= IMAGE & TEXT ================= */
+.support_page_img_main_div {
+    text-align: center;
+    color: #fff;
+}
+
+.support_page_img_main_div img {
+    max-width: 180px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.35));
+}
+
+.support_page_img_main_div h2 {
+    color: #263B6A;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+}
+
+.support_page_img_main_div p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #000;
+    /* opacity: 0.9; */
+}
+
+/* ================= BUTTONS ================= */
+.support_page_btn_main_div {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.support_page_btn_main_div a {
+    flex: 1;
+    text-align: center;
+    padding: 14px 0;
+    border-radius: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: #FFF;
+    background: #263B6A !important;
+    /* box-shadow:
+        0 0 15px rgba(255, 215, 0, 0.7),
+        inset 0 0 10px rgba(255, 255, 255, 0.35); */
+    transition: all 0.3s ease;
+}
+
+.support_page_btn_main_div a:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+        0 0 25px rgba(255, 215, 0, 1),
+        inset 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+/* ================= IMAGE FLOAT ANIMATION ================= */
+.support-image-animated {
+    animation: floatGold 4s ease-in-out infinite;
+}
+
+@keyframes floatGold {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+.simple_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    padding-right: 0;
+    background: #263B6A;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid #fff;
+}
+
+.logo_section img {
+    max-width: 110px;
+    /* object-fit: contain; */
+}
+
+.header_buttons_right {
+    display: flex;
+    gap: 15px;
+}
+
+.header_btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 25px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 215, 0, 0.6);
+    color: #ffd700;
+    font-weight: 500;
+    background: rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+.header_btn .btn_icon {
+    font-size: 20px;
+}
+
+.header_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+}
+
+.install_btn {
+    /* background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.05)); */
+    border: 1px solid gold;
+    font-size: 14px;
+}
+
+
+.wallet_income_container {
+    display: flex;
+    gap: 15px;
+    padding: 10px;
+}
+
+.wallet_income_container a {
+    text-decoration: none;
+}
+
+.wallet_btn,
+.income_btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 18px;
+    border-radius: 8px;
+    background: #fff;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 215, 0, 0.6);
+    color: #000;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-width: 90px;
+    justify-content: center;
+}
+
+.wallet_btn .icon,
+.income_btn .icon {
+    font-size: 24px;
+}
+
+.wallet_btn:hover,
+.income_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+}
+
+.wallet_btn .text {
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+}
+
+.wallet_btn .title {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.wallet_btn .amount {
+    font-size: 14px;
+    font-weight: 600;
+    color: #263B6A;
+}
+
+.wallet_btn img {
+    max-width: 20px;
+}
+
+.install_btn {
+    /* background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.05)); */
+    border: 1px solid rgba(255, 215, 0, 0.6);
+
+    color: #ffd700;
+    font-weight: 500;
+}
+
+
+.download_popup_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* Popup Box */
+.download_popup_box {
+    width: 330px;
+    background: #fff;
+    border-radius: 22px;
+    padding: 24px 20px 22px;
+    text-align: center;
+    position: relative;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
+    color: #fff;
+}
+
+/* Animation */
+.animate_popup {
+    animation: popupScale 0.35s ease-out;
+}
+
+@keyframes popupScale {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Icon Circle */
+.popup_icon_wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    /* background: radial-gradient(circle, #ffd700, #b8860b); */
+    background-color: #263B6A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.6);
+}
+
+.popup_icon_wrap svg {
+    font-size: 30px;
+    color: #fff;
+}
+
+/* Title */
+.download_popup_box h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #263B6A;
+}
+
+/* Subtitle */
+.popup_subtext {
+    font-size: 13px;
+    color: #000;
+    line-height: 1.4;
+}
+
+/* Install Button */
+.popup_install_btn {
+    margin-top: 18px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    /* background: linear-gradient(135deg, #ffd700, #ffb703); */
+    background-color: #263B6A;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.popup_install_btn svg {
+    font-size: 18px;
+}
+
+.popup_install_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 215, 0, 0.5);
+}
+
+/* Close Button */
+.popup_close_btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: #000;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.popup_close_btn:hover {
+    color: #ffd700;
+}
+
+
+.create_battle_main_div {
+    background: #A0D585;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 10px;
+    border: 1px solid #263B6A;
+    /* box-shadow: 0 0 30px rgba(255, 215, 0, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.05); */
+    margin-bottom: 30px;
+}
+
+
+/* ===== KYC Glass Card ===== */
+.kyc_glass_card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    margin: 12px 0;
+    border-radius: 16px;
+    backdrop-filter: blur(14px);
+    background: #263B6A;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    animation: fadeSlide 0.4s ease;
+}
+
+/* Text */
+.kyc_text h6 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffd700;
+}
+
+.kyc_text p {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Warning state */
+.kyc_warning {
+    border-left: 4px solid #ffd700;
+}
+
+/* Pending state */
+.kyc_pending {
+    border-left: 4px solid #fbbf24;
+}
+
+/* Button */
+.kyc_action_btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    /* background: linear-gradient(135deg, #ffd700, #b8860b); */
+    background-color: #EEFABD;
+    color: #000;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.kyc_action_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+}
+
+/* Badge */
+.kyc_badge {
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 14px;
+    background: rgba(255, 215, 0, 0.15);
+    color: #ffd700;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+}
+
+/* Animation */
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.welcome_screen_main {
+    background: #0b0b0b;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.welcome_card {
+    background: #151515;
+    border-radius: 18px;
+    padding: 25px;
+    margin: auto;
+    text-align: center;
+    max-width: 100%;
+    width: 100%;
+    color: #fff;
+    border: 1px solid gold;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.15), rgba(255, 193, 7, 0.08));
+    border: 1px solid #ff9800;
+}
+
+
+
+.welcome_card img {
+    max-width: 120px;
+    margin-bottom: 15px;
+}
+
+.welcome_card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: gold;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 15px;
+}
+
+.card_box {
+    margin: 20px 0;
+}
+
+.card_box p {
+    margin: 6px 0;
+}
+
+.bonus_card {
+    background: #1f1f1f;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    border: 1px solid #ff9800;
+
+}
+
+.bonus_card strong {
+    color: #ff9800;
+}
+
+.feature_card {
+    background: #1f1f1f;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.note {
+    font-size: 13px;
+    color: #ffb74d;
+    margin-bottom: 15px;
+}
+
+.welcome_btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 30px;
+    background: #333;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff9800, #ffc107);
+    color: #000;
+}
+
+.special_users_box {
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.15), rgba(255, 193, 7, 0.08));
+    border: 1px solid #ff9800;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 15px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.special_users_box h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffb74d;
+    margin-bottom: 8px;
+}
+
+.special_users_box ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+.special_users_box li {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.lux_history_row div .date {
+    font-size: 10px !important;
+    display: flex;
+
+}
+
+/* RIGHT SIDE POSITION */
+.simple_header {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+}
+
+.wallet_income_container {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+}
+
+/* NOTIFICATION ICON */
+.noti_simple_wrapper {
+    position: relative;
+    margin-left: 6px;
+    /* kam gap from last box */
+    margin-right: 4px;
+    /* ✅ right edge se hatao */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.noti_simple_icon {
+    font-size: 22px;
+    color: #fff;
+}
+
+.noti_simple_icon.active {
+    color: #ffd700;
+}
+
+/* BADGE */
+.noti_simple_badge {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background: red;
+    color: #fff;
+    font-size: 9px;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+
+/* MOBILE SAFE */
+@media (max-width: 600px) {
+    .noti_simple_icon {
+        font-size: 18px;
+    }
+}
+
+.battle_page_main {
+    background-color: #e7f5ff !important;
+}
+
+.rupee_symbol {
+    max-width: 18px;
+}
+
+.battle_card_header_inner {
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between; */
+}
+
+.battle_card_header_inner h4 {
+    margin-bottom: 0;
+    font-size: 14px;
+    margin-left: 5px;
+    color: #000;
+}
+
+.battle_card_header_inner h3 {
+    margin-right: 5px;
+}
+
+.battle_card_header_inner:last-child h3,
+.battle_card_header_inner:last-child h4 {
+    font-weight: 700;
+    color: green;
+}
+
+.new_battle_card_body_details img {
+    max-width: 32px;
+}
+
+.new_battle_card_body_details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.new_battle_card_body_details h4 {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #293339 !important;
+    margin-top: 5px;
+}

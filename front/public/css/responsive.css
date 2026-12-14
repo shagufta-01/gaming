@@ -1,0 +1,364 @@
+@media screen and (max-width: 1200px) {
+    .right_parent_main {
+        transform: translate(0, -50%);
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .right_parent_main {
+        display: none;
+    }
+
+    .left_parent_main {
+        border: none;
+        max-width: 100%;
+    }
+
+    .footer_main_div {
+        max-width: 100%;
+
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .bottom-modal .modal-dialog {
+        /* width: 100%; */
+    }
+
+    .resend_otp_div p {
+        font-size: 12px;
+    }
+
+    .unread_count {
+        top: 10px;
+    }
+
+
+    .bottom_link_main {
+        padding: 6px 8px;
+    }
+
+    .bottom_link_main a {
+        font-size: 13px;
+        padding: 3px 6px;
+    }
+
+    .footer_main_div {
+        height: 80px;
+    }
+
+    /* .header_buttons a {
+        font-size: 11px;
+    } */
+
+
+
+    .cancel_popup_reason_popup .modal-body {
+        padding: 10px 5px;
+    }
+
+    .profile_other_details_card {
+        flex-direction: column;
+
+    }
+
+    .other_details_card_main {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .room_code_div_main {
+        flex-direction: column;
+    }
+
+    .room_code_div_main h2 {
+        margin-bottom: 20px;
+    }
+
+    .user_profile_img img {
+        max-width: 80px;
+    }
+
+    .username_edit_input {
+        /* width: 75%; */
+    }
+
+    .username_edit_icon {
+        left: 65%;
+    }
+
+    .user_other_details_main {
+        /* margin-top: 80px; */
+    }
+
+    .login_inner_box {
+        /* padding: 20px 20px; */
+    }
+
+    .kyc_btn {
+        font-size: 12px;
+    }
+
+    .logo_img {
+        max-width: 110px;
+    }
+
+    .login_inner_box h3 {
+        margin: 15px 0 30px 0;
+    }
+
+    .user_other_details_inner {
+        margin-bottom: 20px;
+    }
+
+    .profile_other_details_card {
+        margin-bottom: 0;
+    }
+
+    .page_heading_div h2 {
+        font-size: 20px;
+    }
+
+    .page_heading_div p {
+        font-size: 14px;
+    }
+
+    .support_main_box h5 {
+        font-size: 14px;
+    }
+
+    .support_main_box h3 {
+        font-weight: 600;
+    }
+
+    .support_main_box .user_other_details_inner {
+        margin-bottom: 10px;
+    }
+
+    .support_main_box {
+        padding: 14px;
+        margin-bottom: 15px;
+    }
+
+    .share_whatspp_btn {
+        font-size: 14px;
+    }
+
+    .earning_numbers_main_box .icons {
+        font-size: 24px;
+    }
+
+    .new_history_details_col h3 {
+        font-size: 13px;
+        margin-bottom: 10px;
+        font-weight: 500;
+    }
+
+    .new_history_details_col h4 {
+        font-size: 10px !important;
+    }
+
+    .new_history_date_col {
+        width: 22%;
+        margin-right: 10px;
+
+    }
+
+    .wallet_box_main p {
+        font-size: 12px;
+    }
+
+    .wallet_page_btns a {
+        font-size: 14px;
+    }
+
+    .wallet_page_btns a .icons {
+        font-size: 20px;
+        margin-left: 5px;
+    }
+
+    .games_main_tabs .nav-tabs .nav-link {
+        font-size: 14px;
+    }
+
+    .sidebar_main_div .sidebar_main__nav a {
+        font-size: 16px;
+    }
+
+    .sidebar_main_div .sidebar_main__nav a .sidebar_link_icon {
+        font-size: 20px;
+    }
+
+    .header_buttons a p {
+        font-size: 14px;
+    }
+
+    /* .header_buttons a {
+        font-size: 9px;
+    } */
+
+    .header_main_div .logo_img {
+        max-width: 60px;
+    }
+
+    .curr_bal h3,
+    .curr_bal h2 {
+        font-size: 14px;
+    }
+
+    .add_balance_amount_main_div {
+        margin-top: 9px;
+    }
+
+    .choose_aamount_div_main label {
+        font-size: 14px;
+    }
+
+    .amount_input_div .rk_coin {
+        top: 8px;
+    }
+
+    .choose_aamount_div_main,
+    .pay_now_main_box .choose_another_option {
+        margin-top: 12px;
+    }
+
+    .choose_aamount_div_main p {
+        margin-top: 6px;
+        font-size: 10px;
+    }
+
+    .add_amount_next_btn button {
+        font-size: 14px;
+    }
+
+    .pay_now_main_box {
+        margin-top: 10px;
+    }
+
+    .pay_now_main_box .edit_amount {
+        margin-bottom: 15px;
+    }
+
+    .amount_pay_now_button h4 {
+        font-size: 16px;
+    }
+
+    .amount_pay_now_button {
+        padding: 10px;
+    }
+
+    .create_battle_btn {
+        padding: 13px 20px;
+        font-size: 14px;
+        right: 1px;
+    }
+
+    .rules_btn a {
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .battle_card_header h3 {
+        font-size: 12px;
+    }
+
+    .battle_card_body_details h4 {
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .battle_card_body_details h4:last-child {
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .battle_card_body_details h4:last-child img {
+        margin-right: 6px;
+    }
+
+    .battle_card_header {
+        padding: 6px 8px;
+    }
+
+
+
+    .hamburger-button {
+        font-size: 22px;
+    }
+
+    .batting_loader {
+        max-width: 30px;
+    }
+
+    .loading_main .batting_loader {
+        max-width: 80px;
+    }
+
+    .open_battle_headings {
+        margin: 15px 0;
+    }
+
+    .Withdrawal_Option_main_box .user_other_details_box h4 {
+        font-size: 16px;
+    }
+
+    .Bank_transfer_details_main_div h3 {
+        font-size: 14px;
+    }
+
+    .Bank_transfer_details_main_div .form-group {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    .withdrawal_button_div button,
+    .choose_another_option {
+        font-size: 14px;
+    }
+
+    .notification_main_div .niti_date {
+        min-width: auto;
+    }
+
+    .welcome_screen_box_inner {
+        padding: 20px 10px;
+    }
+
+    .welcome_screen_box_inner h3 {
+        font-size: 24px;
+    }
+
+    .support_main_box .user_other_details_box h4 {
+        font-size: 16px;
+    }
+
+    .wallet_page_btns a {
+        font-size: 12px;
+        padding: 14px 24px;
+    }
+
+    .wallet_page_box {
+        padding: 7px;
+    }
+
+
+
+    .open_battle_headings h3 {
+        font-size: 18px;
+        letter-spacing: 0.5;
+        font-weight: 500;
+    }
+
+    .landing_page_main {
+        padding: 10px 15px;
+    }
+
+    .header_main_div {
+        padding: 5px 15px;
+    }
+
+
+}

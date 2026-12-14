@@ -1,0 +1,128 @@
+.period_count_down_main {
+    border: 1px solid #fff;
+    padding: 10px 5px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.period_count_down_inner h4 {
+    color: var(--lightwhite);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.period_count_down_inner h3 {
+    color: var(--blue);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 0;
+}
+
+.color_buttons_main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #777777;
+}
+
+.color_buttons_main button {
+    /* background-color: transparent; */
+    padding: 6px 18px;
+    box-shadow: none;
+    border: none;
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 2px;
+}
+
+.red_bg {
+    background-color: #ff4343;
+}
+
+.green_bg {
+    background-color: #13b113;
+}
+
+.red_text {
+    color: red;
+}
+
+.green_text {
+    color: #5eca5e;
+}
+
+.color_buttons_main_bottom {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    margin-top: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #777777;
+
+}
+
+.color_buttons_main_bottom button {
+    padding: 6px 18px;
+    box-shadow: none;
+    border: none;
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 2px;
+    margin: 10px 5px 0 5px;
+}
+
+.color_game_history_tabs {
+    margin-top: 30px;
+}
+
+.color_game_history_tabs .nav-tabs {
+    margin-bottom: 10px !important;
+}
+
+.color_game_history_tabs .games_main_tabs .nav-tabs .nav-item {
+    width: 50%;
+}
+
+.recod_tables_main .table> :not(caption)>*>* {
+    background-color: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size: 12px;
+}
+
+.recod_tables_main table {
+    border-radius: 5px;
+
+    text-align: center;
+}
+
+.recod_tables_main table tr {
+    border: 1px solid #fff;
+
+}
+
+.recod_tables_main table tr th {
+    background-color: rgb(89, 54, 245) !important;
+    padding: 10px 5px;
+    letter-spacing: 0.5px;
+}
+
+.recod_tables_main table tr td {
+    padding: 8px 5px;
+}
+
+.table_color {
+    min-height: 10px;
+    min-width: 10px;
+    max-height: 10px;
+    max-width: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
