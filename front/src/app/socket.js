@@ -1,14 +1,18 @@
 import io from "socket.io-client";
-let token = localStorage.getItem('access_token');
-let devUrl = 'http://localhost:6150';
-let liveUrl = 'https://gaming-1-0wbz.onrender.com';
 
+const devUrl = 'http://localhost:6150';
+const liveUrl = 'https://gaming-1-0wbz.onrender.com';
 
-const socket = io(devUrl, {
+// build ke time automatically sahi URL chunega
+export const BASE_URL = import.meta.env.PROD ? liveUrl : devUrl; // CRA: process.env.NODE_ENV === 'production'
+export const imageBaseUrl = BASE_URL;
+
+const socket = io(BASE_URL, {
   transports: ["websocket"],
   query: {
-    token: token
-  }
+    // token connect hone ke time pe padho, file load hote waqt nahi
+    token: localStorage.getItem('access_token'),
+  },
 });
 
 socket.on("connect_error", () => {

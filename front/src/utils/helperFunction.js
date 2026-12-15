@@ -1,8 +1,11 @@
-let devUrl = 'http://localhost:6150/';
-let liveUrl = 'https://gaming-1-0wbz.onrender.com/';
-export const imageBaseUrl = liveUrl;
+const devUrl = 'http://localhost:6150';
+const liveUrl = 'https://gaming-1-0wbz.onrender.com';
+
+// build ke time automatically sahi URL chunega
+export const BASE_URL = import.meta.env.PROD ? liveUrl : devUrl; // CRA: process.env.NODE_ENV === 'production'
+export const imageBaseUrl = BASE_URL;
+
 export function winnAmount(gameAmount, addCaseSetting) {
-  let profit = null;
-  profit = (gameAmount * addCaseSetting) / 100;
+  const profit = (gameAmount * addCaseSetting) / 100;
   return gameAmount * 2 - profit * 2;
 }
