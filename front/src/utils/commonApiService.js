@@ -1,5 +1,6 @@
 import axios from "axios";
-const devUrl = 'http://localhost:5000';
+const devHost = typeof window !== "undefined" ? window.location.hostname : "localhost";
+const devUrl = `http://${devHost}:5000`;
 const liveUrl = 'https://gaming-1-0wbz.onrender.com';
 
 export const BASE_URL = import.meta.env.PROD ? liveUrl : devUrl; // CRA: process.env.NODE_ENV === 'production'

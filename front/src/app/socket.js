@@ -1,6 +1,7 @@
 import io from "socket.io-client";
 
-const devUrl = 'http://localhost:5000';
+const devHost = typeof window !== "undefined" ? window.location.hostname : "localhost";
+const devUrl = `http://${devHost}:5000`;
 const liveUrl = 'https://gaming-1-0wbz.onrender.com';
 
 // build ke time automatically sahi URL chunega

@@ -1,12 +1,12 @@
 import axios from "axios";
 
-let devUrl = 'http://localhost:5000/api';
-let liveUrl = 'https://api.ncrfun.com/api';
-let img_url = "https://api.ncrfun.com/"
+const devHost = typeof window !== "undefined" ? window.location.hostname : "localhost";
+const baseOrigin = import.meta.env.PROD
+  ? "https://gaming-1-0wbz.onrender.com"
+  : `http://${devHost}:5000`;
 
-
-let base_url = devUrl
-export const img_base_url = img_url
+const base_url = `${baseOrigin}/api`;
+export const img_base_url = `${baseOrigin}/`;
 
 
 export async function apiSession(endpoint, method = 'GET', data = null, headersType) {

@@ -1,8 +1,9 @@
 import io from "socket.io-client";
-let devUrl = 'http://localhost:5000/';
-let liveUrl = 'https://api.ncrfun.com/';
+const devHost = typeof window !== "undefined" ? window.location.hostname : "localhost";
+const devUrl = `http://${devHost}:5000/`;
+const liveUrl = "https://gaming-1-0wbz.onrender.com/";
 
-const socket = io(devUrl, {
+const socket = io(import.meta.env.PROD ? liveUrl : devUrl, {
   transports: ["websocket"],
 });
 
