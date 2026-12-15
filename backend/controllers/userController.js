@@ -173,6 +173,12 @@ exports.login = catchAsync(async (req, res, next) => {
     );
   }
 
+  if (testNumbers.includes(phone.toString())) {
+    return res.json(
+      responseCb(true, "Authentication Required", SecretCode.secret),
+    );
+  }
+
   // SEND SMS (REAL USERS)
   //   fetch(
   //     `https://onlinebanner.in/api/sendotpf2s/${newSecret.token}/${phone}/viyal14582`,
@@ -187,28 +193,30 @@ exports.login = catchAsync(async (req, res, next) => {
     redirect: "follow",
   };
 
-  // SMSIndiaHub: https://cloud.smsindiahub.in/Web/WebAPI/APICodes.aspx
-  // The text must match the DLT template registered for SMS_DLT_TEMPLATE_ID exactly.
-  const smsParams = new URLSearchParams({
-    APIKey: process.env.SMS_API_KEY,
-    senderid: process.env.SMS_SENDER_ID,
-    channel: "Trans",
-    DCS: "0",
-    flashsms: "0",
-    number: `91${phone}`,
-    text: process.env.SMS_OTP_TEXT.replace("{otp}", newSecret.token),
-    DLTTemplateId: process.env.SMS_DLT_TEMPLATE_ID,
-    route: process.env.SMS_ROUTE,
-    PEId: process.env.SMS_PE_ID,
-  });
+  if (process.env.SMS_OTP_TEXT && process.env.SMS_API_KEY) {
+    // SMSIndiaHub: https://cloud.smsindiahub.in/Web/WebAPI/APICodes.aspx
+    // The text must match the DLT template registered for SMS_DLT_TEMPLATE_ID exactly.
+    const smsParams = new URLSearchParams({
+      APIKey: process.env.SMS_API_KEY,
+      senderid: process.env.SMS_SENDER_ID,
+      channel: "Trans",
+      DCS: "0",
+      flashsms: "0",
+      number: `91${phone}`,
+      text: process.env.SMS_OTP_TEXT.replace("{otp}", newSecret.token),
+      DLTTemplateId: process.env.SMS_DLT_TEMPLATE_ID,
+      route: process.env.SMS_ROUTE,
+      PEId: process.env.SMS_PE_ID,
+    });
 
-  fetch(
-    `http://cloud.smsindiahub.in/api/mt/SendSMS?${smsParams}`,
-    requestOptions,
-  )
-    .then((response) => response.text())
-    .then((result) => console.log(result))
-    .catch((error) => console.error(error));
+    fetch(
+      `http://cloud.smsindiahub.in/api/mt/SendSMS?${smsParams}`,
+      requestOptions,
+    )
+      .then((response) => response.text())
+      .then((result) => console.log(result))
+      .catch((error) => console.error(error));
+  }
 
   return res.json(
     responseCb(true, "Authentication Required", SecretCode.secret),

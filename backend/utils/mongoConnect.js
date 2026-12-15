@@ -5,11 +5,12 @@ const adminEaring =require('./../schema/adminEarnings');
 const transaction = require('./../schema/transaction/transaction');
 const game = require('./../schema/games');
 const runningGame = require('./../schema/runningGame');
+dotenv.config();
 dotenv.config({ path: './config.env' });
 
 
 
-const uri = process.env.DATABASE_URL || "mongodb://127.0.0.1:27017/ncrfun";
+const uri = process.env.DATABASE_URL || process.env.MONGO_URI || "mongodb://127.0.0.1:27017/ncrfun";
 
 async function connectToMongoDB() {
     try {

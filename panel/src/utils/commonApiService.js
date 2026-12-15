@@ -1,11 +1,11 @@
 import axios from "axios";
 
-let devUrl = 'http://localhost:7900/api';
+let devUrl = 'http://localhost:5000/api';
 let liveUrl = 'https://api.ncrfun.com/api';
 let img_url = "https://api.ncrfun.com/"
 
 
-let base_url = liveUrl
+let base_url = devUrl
 export const img_base_url = img_url
 
 

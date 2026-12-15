@@ -1,8 +1,8 @@
 import io from "socket.io-client";
-let devUrl = 'http://localhost:7900/';
+let devUrl = 'http://localhost:5000/';
 let liveUrl = 'https://api.ncrfun.com/';
 
-const socket = io(liveUrl, {
+const socket = io(devUrl, {
   transports: ["websocket"],
 });
 
