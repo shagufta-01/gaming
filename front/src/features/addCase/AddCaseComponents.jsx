@@ -16,7 +16,7 @@ import toast from "react-hot-toast";
 import SabPaisaGateWay from "./sabPaisaGateWay";
 import Modal from "react-bootstrap/Modal";
 import Cookies from "js-cookie";
-import { imageBaseUrl } from "../../utils/helperFunction";
+import { imageBaseUrl, safeParseCookie } from "../../utils/helperFunction";
 import Swal from "sweetalert2";
 import { MdOutlineContentCopy } from "react-icons/md";
 import { settingWebsite } from "../../components/commonApis/commonSlice";
@@ -77,9 +77,9 @@ const AddCaseComponents = ({ socket, liveUsers }) => {
   }, [socket]);
 
   useEffect(() => {
-    let res = Cookies.get("siteCn") && JSON.parse(Cookies.get("siteCn"));
+    let res = safeParseCookie("siteCn");
     setSettingKRA(res);
-  }, []);
+  }, [settingData]);
   useEffect(() => {
     socket?.on("setUserProfile", (res) => {
       setUserProfileData(res?.data);

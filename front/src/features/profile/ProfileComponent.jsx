@@ -20,7 +20,7 @@ import { BsWallet } from "react-icons/bs";
 import { CiGift } from "react-icons/ci";
 import { MdSupportAgent } from "react-icons/md";
 
-import { imageBaseUrl } from "../../utils/helperFunction";
+import { imageBaseUrl, safeParseCookie } from "../../utils/helperFunction";
 import { IoChatbubbleOutline } from "react-icons/io5";
 
 const ProfileComponent = ({ socket, liveUsers }) => {
@@ -84,7 +84,7 @@ const ProfileComponent = ({ socket, liveUsers }) => {
   }, [socket]);
 
   useEffect(() => {
-    let res = Cookies.get("user") && JSON.parse(Cookies.get("user"));
+    let res = safeParseCookie("user");
     setuserProfileCk(res);
   }, [userProfileData]);
 

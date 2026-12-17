@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useSelector } from "react-redux"
 import Login from './features/login/Login';
 import DashboardMain from './features/Dashboard/DashboardMain';
@@ -195,24 +195,43 @@ const RouteContainer = ({ socket, size }) => {
     const userId = localStorage.getItem('userId')
 
     useEffect(() => {
-        socket.on("logout", (res) => {
+        const handleLogout = (res) => {
             if (role1 === res?.message || role2 === role1.message) {
                 localStorage.clear();
                 navigate('/')
             }
-        })
-    }, [socket])
+        };
+        socket.on("logout", handleLogout);
+        return () => {
+            socket.off("logout", handleLogout);
+        };
+    }, [socket, navigate])
 
     // =========Site setting data===========
     useEffect(() => {
-        socket.emit('settingList', null);
-    }, [size]);
+        const emitSettingsAndProfile = () => {
+            socket.emit('settingList', null);
+            const currentUserId = localStorage.getItem('userId');
+            if (currentUserId) {
+                socket.emit('getUserProfile', currentUserId);
+            }
+        };
+        emitSettingsAndProfile();
+        socket.on('connect', emitSettingsAndProfile);
+        return () => {
+            socket.off('connect', emitSettingsAndProfile);
+        };
+    }, [size, socket]);
 
     useEffect(() => {
-        socket.on('setSettingList', (res) => {
+        const handleSettingList = (res) => {
             setSettngData(res?.data[0])
-        });
-    }, [socket, size]);
+        };
+        socket.on('setSettingList', handleSettingList);
+        return () => {
+            socket.off('setSettingList', handleSettingList);
+        };
+    }, [socket]);
     // =======site title and favicon=================
     useEffect(() => {
         if (settingData) {
@@ -223,10 +242,6 @@ const RouteContainer = ({ socket, size }) => {
             }
         }
     }, [settingData]);
-
-    useEffect(() => {
-        socket.emit('getUserProfile', userId)
-    }, [size]);
 
     useEffect(() => {
         scrollTo(0, 0)
@@ -531,100 +546,113 @@ const RouteContainer = ({ socket, size }) => {
     // }
 
 
+    const activePermissions = (() => {
+        const raw = Cookies.get('allPerm');
+        if (!raw || raw === 'undefined' || raw === 'null') {
+            return permision;
+        }
+        try {
+            return JSON.parse(raw) || permision;
+        } catch (err) {
+            return permision;
+        }
+    })();
+
     return (
         <>
             {
                 !isOnline ? <NetworkIssue /> :
 
                     <>
-                        <DashboardMain permissions={permision}>
+                        <DashboardMain permissions={activePermissions}>
                             <Routes>
                                 <Route path="/" element={<Protected Component={Login} socket={socket} size={size} />} />
-                                <Route path="home" element={<Protected Component={userProfileData?.user_type === "Admin" ? DashboardHome : MainAgentDashboard} socket={socket} userProfileData={userProfileData} size={size} permision={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="all-games" element={<Protected Component={Allgames} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="all-users" element={<Protected Component={AllUsersComponent} userProfileData={userProfileData} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="new-users" element={<Protected Component={NewUsers} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="old-users" element={<Protected Component={OldUsers} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="all-agents" element={<Protected Component={AllAgents} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="agent-details/:id" element={<Protected Component={AgentDetails} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="edit-agent/:id" element={<Protected Component={EditAgent} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="game-details/:id" element={<Protected Component={GameDetails} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="all-admins/:id" element={<Protected Component={AllAdmins} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="add-new-agent" element={<Protected Component={AddNewAdmin} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="pending-kyc" element={<Protected Component={PendingKyc} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="completed-kyc" element={<Protected Component={CompletedKyc} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="notification/" element={<Protected Component={Notification} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="notification/:id" element={<Protected Component={NotificationUser} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="user-details/:id" element={<Protected Component={UserDetail} socket={socket} size={size} userProfileData={userProfileData} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} settingData={settingData} />} />
-                                <Route path="edit-user/:id" element={<Protected Component={EditUser} socket={socket} size={size} userProfileData={userProfileData} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="completed-games" element={<Protected Component={CompletedGames} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="conflict-games" element={<Protected Component={ConflictGames} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="new-games" element={<Protected Component={NewBattle} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="cancelled-games" element={<Protected Component={CancelGame} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="running-games" element={<Protected Component={RunningGames} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="pending-games" element={<Protected Component={PendingGames} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="update-qr" element={<Protected Component={UpdateQR} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="website-setting" element={<Protected Component={WebsiteSettings} userProfileData={userProfileData} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="bonus-detail/:id" element={<Protected Component={Bonus} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="penalty-detail/:id" element={<Protected Component={Penalty} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="deposit-history" element={<Protected Component={DepositTransaction} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                {/* <Route path="failed-utr-history" element={<Protected Component={FailedUTR} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} /> */}
+                                <Route path="home" element={<Protected Component={userProfileData?.user_type === "Agent" ? MainAgentDashboard : DashboardHome} socket={socket} userProfileData={userProfileData} size={size} permissions={activePermissions} />} />
+                                <Route path="all-games" element={<Protected Component={Allgames} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="all-users" element={<Protected Component={AllUsersComponent} userProfileData={userProfileData} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="new-users" element={<Protected Component={NewUsers} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="old-users" element={<Protected Component={OldUsers} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="all-agents" element={<Protected Component={AllAgents} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="agent-details/:id" element={<Protected Component={AgentDetails} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="edit-agent/:id" element={<Protected Component={EditAgent} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="game-details/:id" element={<Protected Component={GameDetails} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="all-admins/:id" element={<Protected Component={AllAdmins} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="add-new-agent" element={<Protected Component={AddNewAdmin} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="pending-kyc" element={<Protected Component={PendingKyc} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="completed-kyc" element={<Protected Component={CompletedKyc} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="notification/" element={<Protected Component={Notification} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="notification/:id" element={<Protected Component={NotificationUser} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="user-details/:id" element={<Protected Component={UserDetail} socket={socket} size={size} userProfileData={userProfileData} permissions={activePermissions} settingData={settingData} />} />
+                                <Route path="edit-user/:id" element={<Protected Component={EditUser} socket={socket} size={size} userProfileData={userProfileData} permissions={activePermissions} />} />
+                                <Route path="completed-games" element={<Protected Component={CompletedGames} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="conflict-games" element={<Protected Component={ConflictGames} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="new-games" element={<Protected Component={NewBattle} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="cancelled-games" element={<Protected Component={CancelGame} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="running-games" element={<Protected Component={RunningGames} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="pending-games" element={<Protected Component={PendingGames} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="update-qr" element={<Protected Component={UpdateQR} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="website-setting" element={<Protected Component={WebsiteSettings} userProfileData={userProfileData} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="bonus-detail/:id" element={<Protected Component={Bonus} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="penalty-detail/:id" element={<Protected Component={Penalty} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="deposit-history" element={<Protected Component={DepositTransaction} socket={socket} size={size} permissions={activePermissions} />} />
+                                {/* <Route path="failed-utr-history" element={<Protected Component={FailedUTR} socket={socket} size={size} permissions={activePermissions} />} /> */}
 
-                                <Route path="user-invoice/:id" element={<Protected Component={UserInvoice} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="deposit-invoice/:id" element={<Protected Component={DepositInvoice} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="deposit-manual" element={<Protected Component={DepositManual} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="deposit-manual-direct" element={<Protected Component={DepositeManualComponentDirect} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="deposit-manual-history" element={<Protected Component={DepositManHistory} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="Withdrawal-history" element={<Protected Component={WithdrawalTransaction} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                {/* <Route path="withdrawal-request" element={<Protected Component={WithdrawalRequest} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} /> */}
-                                <Route path="withdrawal-manual-request" element={<Protected Component={WithdrawalManualComponent} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                {/* <Route path="withdrawal-manual-history" element={<Protected Component={WithdrawalManHisComponent} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} /> */}
-                                <Route path="game-list" element={<Protected Component={AllGamesList} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="add-new-game" element={<Protected Component={AddNewGame} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="update-game/:gameId/:variantId" element={<Protected Component={UpdateGame} socket={socket} size={size} permision={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="blocked-user" element={<Protected Component={BlockedUser} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="unblocked-report" element={<Protected Component={UnblockedUser} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="bonus-report" element={<Protected Component={BonusReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="inactive-user" element={<Protected Component={InactiveUsersReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="deposite-report" element={<Protected Component={DepositeReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="referral-report" element={<Protected Component={ReferralReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="referral-reedem-report" element={<Protected Component={ReferalReedemReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="complete-kyc-report" element={<Protected Component={CompletedKycReportComponent} socket={socket} size={size} permision={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="commission-report" element={<Protected Component={CommissionReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="withdrawal-report" element={<Protected Component={WithdrawalReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="withdrawal-charges-report" element={<Protected Component={WithdrawChargesReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="emergency-charges-report" element={<Protected Component={EmergencyChargesReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="penalty-report" element={<Protected Component={PenaltyReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="admin-earning-report" element={<Protected Component={AdminEarning} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="locked-user-report" element={<Protected Component={LockedUserReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="unlocked-user-report" element={<Protected Component={UnlockedUserReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="permission/:agentId" element={<Protected Component={Permissions} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="locked-user" element={<Protected Component={LockedUser} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="about-page" element={<Protected Component={About} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="privacy-policy" element={<Protected Component={PrivacyPolicy} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="refund-cancellation-policy" element={<Protected Component={RefundPolicy} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="terms-condition" element={<Protected Component={TermsCondition} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="tds-policy" element={<Protected Component={TDSPolicy} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="responsible-gaming" element={<Protected Component={ResponsibleGaming} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="gst-policy" element={<Protected Component={GSTPolicy} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="platform-commission" element={<Protected Component={PlatformCommission} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="pan-kyc" element={<Protected Component={PANKyc} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="tds-report" element={<Protected Component={TDSReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="game-rules" element={<Protected Component={GameRules} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="deposit-rules" element={<Protected Component={DepositRules} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="withdrawal-rules" element={<Protected Component={WithdrawalRules} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="refer-rules" element={<Protected Component={ReferRules} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
+                                <Route path="user-invoice/:id" element={<Protected Component={UserInvoice} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="deposit-invoice/:id" element={<Protected Component={DepositInvoice} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="deposit-manual" element={<Protected Component={DepositManual} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="deposit-manual-direct" element={<Protected Component={DepositeManualComponentDirect} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="deposit-manual-history" element={<Protected Component={DepositManHistory} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="Withdrawal-history" element={<Protected Component={WithdrawalTransaction} socket={socket} size={size} permissions={activePermissions} />} />
+                                {/* <Route path="withdrawal-request" element={<Protected Component={WithdrawalRequest} socket={socket} size={size} permissions={activePermissions} />} /> */}
+                                <Route path="withdrawal-manual-request" element={<Protected Component={WithdrawalManualComponent} socket={socket} size={size} permissions={activePermissions} />} />
+                                {/* <Route path="withdrawal-manual-history" element={<Protected Component={WithdrawalManHisComponent} socket={socket} size={size} permissions={activePermissions} />} /> */}
+                                <Route path="game-list" element={<Protected Component={AllGamesList} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="add-new-game" element={<Protected Component={AddNewGame} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="update-game/:gameId/:variantId" element={<Protected Component={UpdateGame} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="blocked-user" element={<Protected Component={BlockedUser} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="unblocked-report" element={<Protected Component={UnblockedUser} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="bonus-report" element={<Protected Component={BonusReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="inactive-user" element={<Protected Component={InactiveUsersReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="deposite-report" element={<Protected Component={DepositeReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="referral-report" element={<Protected Component={ReferralReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="referral-reedem-report" element={<Protected Component={ReferalReedemReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="complete-kyc-report" element={<Protected Component={CompletedKycReportComponent} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="commission-report" element={<Protected Component={CommissionReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="withdrawal-report" element={<Protected Component={WithdrawalReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="withdrawal-charges-report" element={<Protected Component={WithdrawChargesReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="emergency-charges-report" element={<Protected Component={EmergencyChargesReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="penalty-report" element={<Protected Component={PenaltyReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="admin-earning-report" element={<Protected Component={AdminEarning} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="locked-user-report" element={<Protected Component={LockedUserReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="unlocked-user-report" element={<Protected Component={UnlockedUserReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="permission/:agentId" element={<Protected Component={Permissions} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="locked-user" element={<Protected Component={LockedUser} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="about-page" element={<Protected Component={About} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="privacy-policy" element={<Protected Component={PrivacyPolicy} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="refund-cancellation-policy" element={<Protected Component={RefundPolicy} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="terms-condition" element={<Protected Component={TermsCondition} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="tds-policy" element={<Protected Component={TDSPolicy} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="responsible-gaming" element={<Protected Component={ResponsibleGaming} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="gst-policy" element={<Protected Component={GSTPolicy} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="platform-commission" element={<Protected Component={PlatformCommission} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="pan-kyc" element={<Protected Component={PANKyc} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="tds-report" element={<Protected Component={TDSReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="game-rules" element={<Protected Component={GameRules} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="deposit-rules" element={<Protected Component={DepositRules} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="withdrawal-rules" element={<Protected Component={WithdrawalRules} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="refer-rules" element={<Protected Component={ReferRules} socket={socket} size={size} permissions={activePermissions} />} />
 
-                                <Route path="fair-play" element={<Protected Component={FairPlay} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="deposite-transfer-report" element={<Protected Component={DepositTransferComponent} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="chat" element={<Protected Component={ChatMain} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="wallet-to-wallet-report" element={<Protected Component={WalletToWallet} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="GST-bonus-report" element={<Protected Component={GSTBonusReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="GST-deposit-report" element={<Protected Component={GSTDepositReport} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="agent-wise-data" element={<Protected Component={AgentWiseDataComponent} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="per-day-record" element={<Protected Component={PerDayRecordComponent} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="daily-report-card" element={<Protected Component={DailyReportCard} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
-                                <Route path="refer-users" element={<Protected Component={ReferUsers} socket={socket} size={size} permissions={Cookies.get('allPerm') && JSON.parse(Cookies.get('allPerm')) || { permision }} />} />
+                                <Route path="fair-play" element={<Protected Component={FairPlay} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="deposite-transfer-report" element={<Protected Component={DepositTransferComponent} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="chat" element={<Protected Component={ChatMain} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="wallet-to-wallet-report" element={<Protected Component={WalletToWallet} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="GST-bonus-report" element={<Protected Component={GSTBonusReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="GST-deposit-report" element={<Protected Component={GSTDepositReport} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="agent-wise-data" element={<Protected Component={AgentWiseDataComponent} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="per-day-record" element={<Protected Component={PerDayRecordComponent} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="daily-report-card" element={<Protected Component={DailyReportCard} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="refer-users" element={<Protected Component={ReferUsers} socket={socket} size={size} permissions={activePermissions} />} />
+                                <Route path="*" element={<Navigate to={localStorage.getItem('access_token') ? "/home" : "/"} replace />} />
 
                             </Routes>
                         </DashboardMain>

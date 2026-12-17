@@ -14,22 +14,33 @@ function App({ socket }) {
   const alertVoice = useSelector(state => state?.allTransactionContentSlice?.isSound);
 
   useEffect(() => {
-    socket.emit('connection')
-  }, [])
+    const syncAuth = () => {
+      const latestToken = localStorage.getItem("access_token");
+      if (latestToken) {
+        socket.emit('joinUser', latestToken);
+      }
+    };
 
-  useEffect(() => {
-    socket.emit('joinUser', token);
+    if (socket.connected) {
+      syncAuth();
+    }
+    socket.emit('connection');
+    socket.on("connect", syncAuth);
+
+    return () => {
+      socket.off("connect", syncAuth);
+    };
   }, [token])
 
   useEffect(() => {
-    socket.on("setProfile", (data) => { })
-    socket.on("liveUsers", (data) => {
-      setSize(data.size)
-    })
-    socket.on("disconnect", () => {
-      socket.emit("joinUser", token);
-    });
-  }, [socket, token])
+    const handleLiveUsers = (data) => {
+      setSize(data.size);
+    };
+    socket.on("liveUsers", handleLiveUsers);
+    return () => {
+      socket.off("liveUsers", handleLiveUsers);
+    };
+  }, [socket])
 
   useEffect(() => {
     if (!token) {

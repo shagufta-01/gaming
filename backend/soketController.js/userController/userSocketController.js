@@ -17,9 +17,11 @@ exports.userProfile = (socket,io,liveUsers) => {
         return;
     }
     socket.on('getUserProfile',async (id)=>{
+        if (!id) return;
         const data = await User.findById(id).select('-Password -firebaseToken -otpRequests -otpConsumed -otp -rzp_contact -rzp_fund_acc -tokens -otpMobile')
         const socketId = liveUsers.get(id);
-        socketId && io.to(`${socketId}`).emit("setUserProfile",responseCb(true,"success",data));
+        const target = socketId ? io.to(`${socketId}`) : socket;
+        target.emit("setUserProfile",responseCb(true,"success",data));
     });
 };
 

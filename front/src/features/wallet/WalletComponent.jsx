@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import CustomPopup from "../../components/CustomPopup";
 import Cookies from "js-cookie";
 import { useSelector } from "react-redux";
+import { safeParseCookie } from "../../utils/helperFunction";
 
 const WalletComponent = ({ socket, liveUsers }) => {
   const userId = localStorage.getItem("udata");
@@ -30,7 +31,7 @@ const WalletComponent = ({ socket, liveUsers }) => {
     });
   }, [userId, socket]);
   useEffect(() => {
-    const res = Cookies.get("user") && JSON.parse(Cookies.get("user"));
+    const res = safeParseCookie("user");
     setprofileCoockies(res);
   }, [userProfileData]);
   // useEffect(() => {

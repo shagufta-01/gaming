@@ -5,6 +5,9 @@ const liveUrl = "https://gaming-1-0wbz.onrender.com/";
 
 const socket = io(import.meta.env.PROD ? liveUrl : devUrl, {
   transports: ["websocket"],
+  query: {
+    token: localStorage.getItem("access_token"),
+  },
 });
 
 socket.on("connect_error", () => {

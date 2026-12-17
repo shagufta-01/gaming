@@ -156,11 +156,26 @@ function initializeSocket(server) {
     });
 
 
-    io.on('connection', async socket => {
+    io.on('connection', (socket) => {
         loginUsers.set(socket.id);
         socket.emit('loginUsers', {
             size: loginUsers.size
         })
+
+        // Pre-register authenticated socket synchronously on handshake so immediate refresh emits don't race joinUser
+        const handshakeToken = socket.handshake?.query?.token;
+        if (handshakeToken && handshakeToken !== 'null' && handshakeToken !== 'undefined') {
+            try {
+                const rawToken = handshakeToken.startsWith('Bearer ') ? handshakeToken.slice(7) : handshakeToken;
+                const decoded = jwt.verify(rawToken, 'soyal');
+                if (decoded?._id) {
+                    liveUsers.set(decoded._id, socket.id);
+                    auth.set(decoded._id, decoded.role);
+                }
+            } catch (err) {
+                // ignore invalid/expired handshake token; joinUser handles explicit auth errors
+            }
+        }
         socket.on('joinUser', async (payload) => {
     try {
       // payload can be string OR object { token: '...' }
@@ -210,188 +225,188 @@ function initializeSocket(server) {
 
        
 
-            await verifyOfflineKycAadhar(socket, io, liveUsers,auth);
-            await agentActivityDetail(socket, io, liveUsers,auth);
-      	    await userDepositeTrxn(socket, io, liveUsers,auth);
-            await cancelBattleAdmin(socket, io, liveUsers,auth);
-            await updateUserByAdmin(socket, io, liveUsers,auth);
-      		await addBonusByAdmin(socket, io, liveUsers,auth);
-            await gameTypeList(socket, io, liveUsers); //user
-            await  userProfile(socket, io, liveUsers); //user
-            await updateUserProfile(socket, io, liveUsers); //user
-            await userTotalGames(socket, io, liveUsers); //user
-            await createBattle(socket, io, liveUsers); //user
-            await acceptBattle(socket, io, liveUsers); // user
-            await deleteBattle(socket, io, liveUsers); // user
-            await updateBattle(socket, io, liveUsers); // user
-            await rejectBattle(socket, io, liveUsers); // user
-            await requestBattle(socket, io, liveUsers); // user
-            await allUserList(socket, io, liveUsers,auth);
-            await allKycList(socket, io, liveUsers,auth);
-            await allAgentList(socket, io, liveUsers,auth);
-            await allDepositeHistory(socket, io, liveUsers,auth);
-            await allWithdrwaHistory(socket, io, liveUsers,auth);
-            await allGameList(socket, io, liveUsers);
-            await allBonusReoprtList(socket, io, liveUsers,auth);
-            await allPenaltyReoprtList(socket, io, liveUsers,auth);
-            await allDepositeReportList(socket, io, liveUsers,auth);
-            await allWithdrawReportList(socket, io, liveUsers,auth);
-            await adminEarningReport(socket, io, liveUsers,auth);
-            await getUserBattle(socket, io, liveUsers); //user
-            await generateRoomCode(socket, io, liveUsers); //user
-            await allReferralReport(socket, io, liveUsers,auth);
-            await allBlockUserReportList(socket, io, liveUsers,auth);
-            await allUnBlockUserReportList(socket, io, liveUsers,auth);
-            await userDataById(socket, io, liveUsers,auth);
-            await txnHistory(socket, io, liveUsers);
-            await runningBattles(socket, io, liveUsers);
-            await userGameHistory(socket, io, liveUsers); //user
-            await userGameHistoryAdmin(socket, io, liveUsers,auth,auth);
-            await userDepositeHistory(socket, io, liveUsers,auth);
-            await userWithdrawlHistory(socket, io, liveUsers,auth);
-            await userReferralHistory(socket, io, liveUsers);
-            await userBonusHistory(socket, io, liveUsers);
-            await reciveNotification(socket, io, liveUsers);
-            await sendNotification(socket, io, liveUsers);
-            await readNotification(socket, io, liveUsers);
-            await sendNotificationToAll(socket, io, liveUsers)
-            await getGameList(socket, io, liveUsers);
-            await requestGameTypeBattle(socket, io, liveUsers);
-            await settingList(socket, io, liveUsers)
-            await adminUpdateAgentPermission(socket, io, liveUsers);
-            await userOverviewAdmin(socket, io, liveUsers,auth);
-            await comissionOverviewAdmin(socket, io, liveUsers);
-            await depositOverviewAdmin(socket, io, liveUsers);
-            await deleteGameType(socket, io, liveUsers);
-            await referalRedeem(socket, io, liveUsers);
-            await variantList(socket, io, liveUsers);
-            await requestOwnGameType(socket, io, liveUsers);
-            // await battleResultAdmin(socket, io, liveUsers)
-            await blockAndUnblockUserByAdmin(socket, io, liveUsers,auth);
-            await addPenaltyByAdmin(socket, io, liveUsers);
-            await userPenaltyHistory(socket, io, liveUsers);
-        //    await getChallengeById(socket, io, liveUsers);
+            verifyOfflineKycAadhar(socket, io, liveUsers,auth);
+            agentActivityDetail(socket, io, liveUsers,auth);
+            userDepositeTrxn(socket, io, liveUsers,auth);
+            cancelBattleAdmin(socket, io, liveUsers,auth);
+            updateUserByAdmin(socket, io, liveUsers,auth);
+            addBonusByAdmin(socket, io, liveUsers,auth);
+            gameTypeList(socket, io, liveUsers); //user
+            userProfile(socket, io, liveUsers); //user
+            updateUserProfile(socket, io, liveUsers); //user
+            userTotalGames(socket, io, liveUsers); //user
+            createBattle(socket, io, liveUsers); //user
+            acceptBattle(socket, io, liveUsers); // user
+            deleteBattle(socket, io, liveUsers); // user
+            updateBattle(socket, io, liveUsers); // user
+            rejectBattle(socket, io, liveUsers); // user
+            requestBattle(socket, io, liveUsers); // user
+            allUserList(socket, io, liveUsers,auth);
+            allKycList(socket, io, liveUsers,auth);
+            allAgentList(socket, io, liveUsers,auth);
+            allDepositeHistory(socket, io, liveUsers,auth);
+            allWithdrwaHistory(socket, io, liveUsers,auth);
+            allGameList(socket, io, liveUsers);
+            allBonusReoprtList(socket, io, liveUsers,auth);
+            allPenaltyReoprtList(socket, io, liveUsers,auth);
+            allDepositeReportList(socket, io, liveUsers,auth);
+            allWithdrawReportList(socket, io, liveUsers,auth);
+            adminEarningReport(socket, io, liveUsers,auth);
+            getUserBattle(socket, io, liveUsers); //user
+            generateRoomCode(socket, io, liveUsers); //user
+            allReferralReport(socket, io, liveUsers,auth);
+            allBlockUserReportList(socket, io, liveUsers,auth);
+            allUnBlockUserReportList(socket, io, liveUsers,auth);
+            userDataById(socket, io, liveUsers,auth);
+            txnHistory(socket, io, liveUsers);
+            runningBattles(socket, io, liveUsers);
+            userGameHistory(socket, io, liveUsers); //user
+            userGameHistoryAdmin(socket, io, liveUsers,auth,auth);
+            userDepositeHistory(socket, io, liveUsers,auth);
+            userWithdrawlHistory(socket, io, liveUsers,auth);
+            userReferralHistory(socket, io, liveUsers);
+            userBonusHistory(socket, io, liveUsers);
+            reciveNotification(socket, io, liveUsers);
+            sendNotification(socket, io, liveUsers);
+            readNotification(socket, io, liveUsers);
+            sendNotificationToAll(socket, io, liveUsers);
+            getGameList(socket, io, liveUsers);
+            requestGameTypeBattle(socket, io, liveUsers);
+            settingList(socket, io, liveUsers);
+            adminUpdateAgentPermission(socket, io, liveUsers);
+            userOverviewAdmin(socket, io, liveUsers,auth);
+            comissionOverviewAdmin(socket, io, liveUsers);
+            depositOverviewAdmin(socket, io, liveUsers);
+            deleteGameType(socket, io, liveUsers);
+            referalRedeem(socket, io, liveUsers);
+            variantList(socket, io, liveUsers);
+            requestOwnGameType(socket, io, liveUsers);
+            // battleResultAdmin(socket, io, liveUsers)
+            blockAndUnblockUserByAdmin(socket, io, liveUsers,auth);
+            addPenaltyByAdmin(socket, io, liveUsers);
+            userPenaltyHistory(socket, io, liveUsers);
+        //    getChallengeById(socket, io, liveUsers);
 
-           await allAdminList(socket, io, liveUsers);
+           allAdminList(socket, io, liveUsers);
 
-           await cancelBattleAdmin(socket, io, liveUsers);
+           cancelBattleAdmin(socket, io, liveUsers);
 
-           await agentById(socket, io, liveUsers);
+           agentById(socket, io, liveUsers);
 
-           await givePermissionToAgent(socket, io, liveUsers)
+           givePermissionToAgent(socket, io, liveUsers);
 
-           await gateWaySettingList(socket, io, liveUsers);
+           gateWaySettingList(socket, io, liveUsers);
 
-           await allWithdrawRequestList(socket, io, liveUsers);
+           allWithdrawRequestList(socket, io, liveUsers);
 
-           await userRefHistory(socket, io, liveUsers);
+           userRefHistory(socket, io, liveUsers);
 
-           await allReferralRedeemReport(socket, io, liveUsers);
+           allReferralRedeemReport(socket, io, liveUsers);
 
-        //    await withdrawRequestApprove(socket, io, liveUsers);
+        //    withdrawRequestApprove(socket, io, liveUsers);
 
-           await panKycList(socket, io, liveUsers);
+           panKycList(socket, io, liveUsers);
 
-           await adminTdsReport(socket, io, liveUsers);
+           adminTdsReport(socket, io, liveUsers);
 
-           await approvePanKyc(socket, io, liveUsers);
+           approvePanKyc(socket, io, liveUsers);
 
-           await rejectPanKyc(socket, io, liveUsers);
+           rejectPanKyc(socket, io, liveUsers);
 
-           await updatePageSetting(socket, io, liveUsers);
+           updatePageSetting(socket, io, liveUsers);
 
-           await withdrawOverviewAdmin(socket, io, liveUsers);
+           withdrawOverviewAdmin(socket, io, liveUsers);
 
-           await inactiveUserReport(socket,io,liveUsers);
+           inactiveUserReport(socket,io,liveUsers);
 
-           await allUserBlockHistory(socket,io,liveUsers);
+           allUserBlockHistory(socket,io,liveUsers);
 
-           await unlockOtp(socket,io,liveUsers);
+           unlockOtp(socket,io,liveUsers);
 
-           await fetchUserGameHistory(socket,io,liveUsers);
+           fetchUserGameHistory(socket,io,liveUsers);
 
-           await balanceOverview(socket,io,liveUsers , auth)
+           balanceOverview(socket,io,liveUsers , auth);
 
-           await gameOverview(socket,io,liveUsers , auth)
+           gameOverview(socket,io,liveUsers , auth);
 
-           await allUserOtpBlockedReport(socket,io,liveUsers , auth)
+           allUserOtpBlockedReport(socket,io,liveUsers , auth);
 
-           await allUserOtpUnBlockedReport(socket,io,liveUsers , auth)
+           allUserOtpUnBlockedReport(socket,io,liveUsers , auth);
 
-           await lockOtp(socket,io,liveUsers , auth);
+           lockOtp(socket,io,liveUsers , auth);
 
-           await editAgent(socket,io,liveUsers , auth);
+           editAgent(socket,io,liveUsers , auth);
 
-           await adminUpdateAdminPermission(socket,io,liveUsers , auth);
+           adminUpdateAdminPermission(socket,io,liveUsers , auth);
 
-           await activeInactivedata(socket,io,liveUsers , auth);
+           activeInactivedata(socket,io,liveUsers , auth);
 
-           await adminEarningOverview(socket,io,liveUsers , auth);
-           await gameHoldBalance(socket,io,liveUsers , auth);
+           adminEarningOverview(socket,io,liveUsers , auth);
+           gameHoldBalance(socket,io,liveUsers , auth);
 
-           await frndTransferAmount(socket,io,liveUsers);
+           frndTransferAmount(socket,io,liveUsers);
            
            
-           await selfTransferAmount(socket,io,liveUsers)
+           selfTransferAmount(socket,io,liveUsers);
 
-           await allDepositeTransferReportList(socket,io,liveUsers,auth);
+           allDepositeTransferReportList(socket,io,liveUsers,auth);
 
-           await userDepositeTransferHistory(socket,io,liveUsers,auth);
+           userDepositeTransferHistory(socket,io,liveUsers,auth);
 
-            await depositMannualReqAdmin(socket,io,liveUsers,auth);
+            depositMannualReqAdmin(socket,io,liveUsers,auth);
 
-            await depositMannualHistory(socket,io,liveUsers,auth);
+            depositMannualHistory(socket,io,liveUsers,auth);
 
-            await depositMannualHistoryUser(socket,io,liveUsers,auth);
+            depositMannualHistoryUser(socket,io,liveUsers,auth);
 
-            await autoRummyBattle(socket,io,liveUsers,auth);
+            autoRummyBattle(socket,io,liveUsers,auth);
 
-            await getCaromById(socket,io,liveUsers)
+            getCaromById(socket,io,liveUsers);
 
-            await gamesPermission(socket,io,liveUsers,auth);
+            gamesPermission(socket,io,liveUsers,auth);
 
-            await gamePermissionToUser(socket,io,liveUsers,auth);
+            gamePermissionToUser(socket,io,liveUsers,auth);
             
-            await depositMannualPaymentPending(socket,io,liveUsers,auth);
+            depositMannualPaymentPending(socket,io,liveUsers,auth);
 
-            await depositMannualDelete(socket,io,liveUsers,auth);
+            depositMannualDelete(socket,io,liveUsers,auth);
 
-            await withdrawMannualHistory(socket,io,liveUsers,auth);
+            withdrawMannualHistory(socket,io,liveUsers,auth);
 
-            await withdrawMannualHistoryUser(socket,io,liveUsers,auth);
+            withdrawMannualHistoryUser(socket,io,liveUsers,auth);
 
-            await withdrawMannualPaymentPending(socket,io,liveUsers,auth);
+            withdrawMannualPaymentPending(socket,io,liveUsers,auth);
 
-            await newAllUserList(socket,io,liveUsers,auth);
+            newAllUserList(socket,io,liveUsers,auth);
 
-            await allConflictGameList(socket,io,liveUsers,auth);
+            allConflictGameList(socket,io,liveUsers,auth);
 
-            await allRunningGameList(socket,io,liveUsers,auth);
+            allRunningGameList(socket,io,liveUsers,auth);
 
-            await allPendingGameList(socket,io,liveUsers,auth);
+            allPendingGameList(socket,io,liveUsers,auth);
 
-            await allNewGameList(socket,io,liveUsers,auth);
+            allNewGameList(socket,io,liveUsers,auth);
 
-            await allCancelledGameList(socket,io,liveUsers,auth);
+            allCancelledGameList(socket,io,liveUsers,auth);
 
-            await allCompletedGameList(socket,io,liveUsers,auth);
-            await autoCaromBatles(socket,io,liveUsers)
+            allCompletedGameList(socket,io,liveUsers,auth);
+            autoCaromBatles(socket,io,liveUsers);
 
-            await requestToPlay(socket,io,liveUsers)
+            requestToPlay(socket,io,liveUsers);
 
-            await reDepositeHistory(socket,io,liveUsers,auth);
+            reDepositeHistory(socket,io,liveUsers,auth);
 
-            await withdrawlAmountAdmin(socket,io,liveUsers);
+            withdrawlAmountAdmin(socket,io,liveUsers);
 
-            await userWalletToWalletTransfer(socket,io,liveUsers,auth);
+            userWalletToWalletTransfer(socket,io,liveUsers,auth);
 
-            await allGstBonusReport(socket,io,liveUsers,auth);
+            allGstBonusReport(socket,io,liveUsers,auth);
 
-            await allGstDepositReport(socket,io,liveUsers,auth);
+            allGstDepositReport(socket,io,liveUsers,auth);
 
-            await casualRender(socket,io,liveUsers);
+            casualRender(socket,io,liveUsers);
 
-            await holdBalanceOverview(socket,io,liveUsers,auth)
+            holdBalanceOverview(socket,io,liveUsers,auth);
 
 
         // socket.on('rollDice', (res) => {

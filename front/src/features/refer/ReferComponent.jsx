@@ -15,6 +15,7 @@ import moment from "moment";
 import Swal from "sweetalert2";
 import Cookies from "js-cookie";
 import CustomPopup from "../../components/CustomPopup";
+import { safeParseCookie } from "../../utils/helperFunction";
 
 const ReferComponent = ({ socket, liveUsers }) => {
   const userId = localStorage.getItem("udata");
@@ -60,7 +61,7 @@ const ReferComponent = ({ socket, liveUsers }) => {
   }, [liveUsers]);
 
   useEffect(() => {
-    const res = Cookies.get("user") && JSON.parse(Cookies.get("user"));
+    const res = safeParseCookie("user");
     setprofileCoockies(res);
   }, [userProfileData]);
   //get user profile data socket ======================

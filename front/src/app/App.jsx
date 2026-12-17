@@ -20,46 +20,55 @@ function App() {
   const token = localStorage.getItem("access_token");
 
   useEffect(() => {
-    if (token) {
-      setIsLoggedIn(true);
-      socket.emit('joinUser', token);
+    const syncAuth = () => {
+      const latestToken = localStorage.getItem("access_token");
+      if (latestToken) {
+        setIsLoggedIn(true);
+        socket.emit('joinUser', latestToken);
+      }
+    };
+
+    if (socket.connected) {
+      syncAuth();
     }
+    socket.on("connect", syncAuth);
+    return () => {
+      socket.off("connect", syncAuth);
+    };
   }, [token]);
 
-// useEffect(()=>{
-//   socket.emit('settingList')
-// },[])
-
  useEffect(() => {
-        socket.on('setSettingList', (res) => {
-            dispatch(settingWebsite(res?.data[0]));
-        })
-    }, [socket]);
+    const handleSettingList = (res) => {
+      dispatch(settingWebsite(res?.data[0]));
+    };
+    socket.on('setSettingList', handleSettingList);
+    return () => {
+      socket.off('setSettingList', handleSettingList);
+    };
+  }, [dispatch]);
 
   useEffect(() => {
     dispatch(fetchWbsiteSetting());
   }, [dispatch]);
 
-  
-
   useEffect(() => {
-    
-    socket.on("setProfile", (data) => {
-      dispatch(globalProfileData(data))
-    })
-    socket.on("liveUsers", (data) => {
+    const handleProfile = (data) => {
+      dispatch(globalProfileData(data));
+    };
+    const handleLiveUsers = (data) => {
       setTimeout(() => {
-      setLiveSize(data?.size)
-      },);
-    })
-    socket.on("loginUsers", (data) => {
+        setLiveSize(data?.size);
+      });
+    };
 
-    })
-    socket.on("disconnect", (data) => {
-      socket.emit("joinUser", token);
-    });
+    socket.on("setProfile", handleProfile);
+    socket.on("liveUsers", handleLiveUsers);
 
-  }, [socket])
+    return () => {
+      socket.off("setProfile", handleProfile);
+      socket.off("liveUsers", handleLiveUsers);
+    };
+  }, []);
 
 
   return (

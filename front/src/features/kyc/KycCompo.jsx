@@ -35,11 +35,16 @@ const KycCompo = ({ handleCloseKyc, showKyc, socket }) => {
     }
   }, [token])
   useEffect(() => {
-    socket.on('setUserProfile', (data) => {
-
-      Cookies.set('user', JSON.stringify(data?.data))
-      setuserProfileData(data.data)
-    })
+    const handleProfile = (data) => {
+      if (data?.data) {
+        Cookies.set('user', JSON.stringify(data.data));
+        setuserProfileData(data.data);
+      }
+    };
+    socket.on('setUserProfile', handleProfile);
+    return () => {
+      socket.off('setUserProfile', handleProfile);
+    };
   }, [socket]);
 
   const [activeTab, setActiveTab] = useState();

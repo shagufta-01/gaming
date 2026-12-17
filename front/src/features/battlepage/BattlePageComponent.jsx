@@ -17,6 +17,7 @@ import {
 import openBotJson from "./battleJson";
 import OpenBattleCardBot from "./OpenBattleCardBot";
 import RunningBattleCardBot from "./RunningBattleCardBot";
+import { safeParseCookie } from "../../utils/helperFunction";
 
 const BattlePageComponent = ({ socket, liveUsers }) => {
   const websiteSetting = useSelector(
@@ -160,6 +161,7 @@ const BattlePageComponent = ({ socket, liveUsers }) => {
   //   socket.emit('settingData', null)
   // }, [liveUsers])
   useEffect(() => {
+    if (!settingData) return;
     localStorage.setItem(
       "commisionRangeLudo",
       settingData?.commissionRangeludo,
@@ -172,11 +174,10 @@ const BattlePageComponent = ({ socket, liveUsers }) => {
         battleLimit: settingData?.battleLimit,
       }),
     );
-  }, [socket]);
+  }, [settingData]);
 
   useEffect(() => {
-    let res =
-      Cookies.get("battleSetting") && JSON.parse(Cookies.get("battleSetting"));
+    let res = safeParseCookie("battleSetting");
     setSettngCk(res);
   }, [settingData]);
 

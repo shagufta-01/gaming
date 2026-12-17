@@ -11,7 +11,6 @@ import { useLocation } from 'react-router-dom'
 const DashboardMain = ({ children, permissions,navi }) => {
   const [isToggled, setIsToggled] = useState(true)
   const location = useLocation();
-  const [permissionsState, setPermissionsState] = useState(null);
   const toggleClass = () => {
     setIsToggled(!isToggled)
   }
@@ -39,15 +38,6 @@ const DashboardMain = ({ children, permissions,navi }) => {
     setIsToggled(true);
   }, [location.pathname]);
 
-  useEffect(() => {
-
-    setTimeout(() => {
-      setPermissionsState(permissions);
-    }, 1000);
-  }, []);
-  if (permissionsState === null) {
-    return <div></div>;
-  }
   return (
     <div className='main_section'>
       <section className='main__section'>

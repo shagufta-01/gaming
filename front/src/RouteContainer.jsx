@@ -32,7 +32,7 @@ import WelcomeScreens from "./features/welcomeScreens/WelcomeScreens ";
 import NetworkIssue from "./components/NetworkIssue";
 import AppLudo from "./features/ludo/AppLudo";
 import SiteMaint from "./components/SiteMaintainence";
-import { imageBaseUrl } from "./utils/helperFunction";
+import { imageBaseUrl, safeParseCookie } from "./utils/helperFunction";
 import KvmpayCallbackPage from "./features/addCase/KvmPayCallback";
 import LoaderComponent from "./components/LoaderComponent";
 import Cookies from "js-cookie";
@@ -63,24 +63,41 @@ const RouteContainer = ({ socket, liveSize }) => {
   const [siteKRA, setKiteKRA] = useState();
 
   useEffect(() => {
-    if (token) {
-      socket.emit("getUserProfile", userId);
-    }
-  }, [token, navigate]);
+    const fetchProfile = () => {
+      const currentToken = localStorage.getItem("access_token");
+      const currentUserId = localStorage.getItem("udata");
+      if (currentToken && currentUserId) {
+        socket.emit("getUserProfile", currentUserId);
+      }
+    };
+
+    fetchProfile();
+    socket.on("connect", fetchProfile);
+    return () => {
+      socket.off("connect", fetchProfile);
+    };
+  }, [token, navigate, socket]);
   useEffect(() => {
-    socket.on("setUserProfile", (data) => {
+    const handleProfile = (data) => {
       if (data?.data?.userStatus === "block") {
         localStorage.clear();
         window.location.reload();
         navigate("/login");
+        return;
       }
-      Cookies.set("user", JSON.stringify(data?.data), {
-        expires: 7,
-        path: "/",
-      });
-      setuserProfileData(data.data);
-    });
-  }, [socket]);
+      if (data?.data) {
+        Cookies.set("user", JSON.stringify(data.data), {
+          expires: 7,
+          path: "/",
+        });
+        setuserProfileData(data.data);
+      }
+    };
+    socket.on("setUserProfile", handleProfile);
+    return () => {
+      socket.off("setUserProfile", handleProfile);
+    };
+  }, [socket, navigate]);
   useEffect(() => {
     if (token && location.pathname === "/") {
       navigate("/home");
@@ -99,25 +116,24 @@ const RouteContainer = ({ socket, liveSize }) => {
   // }, [navigate]);
 
   useEffect(() => {
+    if (!settingData) return;
     if (settingData?.userCanLogin === false) {
       localStorage.clear();
       navigate("/login");
     }
-    let data = settingData;
     Cookies.set(
       "siteCn",
       JSON.stringify({
-        depositlimitMin: data?.depositlimitMin,
-        depositlimitMax: data?.depositlimitMax,
-        isDeposit: data?.isDeposit,
-        siteMaintenance: data?.siteMaintenance,
+        depositlimitMin: settingData?.depositlimitMin,
+        depositlimitMax: settingData?.depositlimitMax,
+        isDeposit: settingData?.isDeposit,
+        siteMaintenance: settingData?.siteMaintenance,
       })
     );
-    // setSettngData(res?.data[0])
-  }, [socket]);
+  }, [settingData, navigate]);
 
   useEffect(() => {
-    let res = Cookies.get("siteCn") && JSON.parse(Cookies.get("siteCn"));
+    let res = safeParseCookie("siteCn");
     setKiteKRA(res);
   }, [settingData]);
   // =======site title and favicon=================
@@ -483,6 +499,16 @@ const RouteContainer = ({ socket, liveSize }) => {
                   element={
                     <Protected
                       Component={GamingSuspended}
+                      socket={socket}
+                      liveSize={liveSize}
+                    />
+                  }
+                />
+                <Route
+                  path="*"
+                  element={
+                    <Protected
+                      Component={Landing}
                       socket={socket}
                       liveSize={liveSize}
                     />

@@ -6,12 +6,21 @@ const Protected = (props) => {
     const navigate = useNavigate();
     const { pathname } = useLocation();
     let Auth = localStorage.getItem('access_token')
+    const hasLoadedPermissions = permissions && Object.values(permissions).some(Boolean);
     useEffect(() => {
         if (!Auth) {
             navigate("/")
+            return;
         }
         if (Auth && pathname === "/") {
             navigate("/home");
+            return;
+        }
+        if (!hasLoadedPermissions) {
+            if (Auth && userProfileData?.user_type === 'Agent' && pathname.startsWith('/edit-user')) {
+                navigate(-1)
+            }
+            return;
         }
         if (Auth && permissions && !permissions?.pendingKyc && pathname === "/pending-kyc") {
             navigate("/home")
@@ -152,7 +161,7 @@ const Protected = (props) => {
         }
 
 
-    }, [Auth, pathname, navigate])
+    }, [Auth, pathname, navigate, hasLoadedPermissions, permissions, userProfileData])
     return (
         <div>
             <Component {...props} />
