@@ -5,7 +5,7 @@ import 'bootstrap/dist/js/bootstrap.js';
 import RouteContainer from '../RouteContainer';
 import RightConntainer from '../components/RightConntainer';
 import socket from './socket';
-import { BrowserRouter } from 'react-router-dom';
+import { HashRouter } from 'react-router-dom';
 import { globalProfileData } from '../features/profile/profileSlice'
 import { useDispatch } from 'react-redux';
 import { fetchWbsiteSetting } from '../components/commonApis/commonApi';
@@ -73,7 +73,7 @@ function App() {
 
   return (
     <>
-      <BrowserRouter>
+      <HashRouter>
         <div className='main_parent'>
           <div className='container-fluid'>
             <div className='row '>
@@ -83,7 +83,7 @@ function App() {
             </div>
           </div>
         </div>
-      </BrowserRouter>
+      </HashRouter>
     </>
   )
 }

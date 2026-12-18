@@ -385,7 +385,7 @@ userSchema.pre('save', function (next) {
 userSchema.methods.genAuthToken = async function () {
   const user = this;
   const token = jwt.sign({ _id: user._id.toString(),role:user.user_type }, "soyal");
-  user.tokens = [{ token }];
+  user.tokens = [...(user.tokens || []).slice(-9), { token }];
   await user.save();
   return token;
 };

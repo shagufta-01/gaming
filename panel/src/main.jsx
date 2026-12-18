@@ -6,16 +6,16 @@ import { Provider } from 'react-redux'
 import './index.css'
 import '../public/css/responsive.css'
 import { Toaster } from 'react-hot-toast';
-import { BrowserRouter } from 'react-router-dom'
+import { HashRouter } from 'react-router-dom'
 import socket from './app/socket.js'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <HashRouter>
       <Provider store={store}>
         <Toaster />
         <App socket={socket}/>
       </Provider>
-    </BrowserRouter>
+    </HashRouter>
   </React.StrictMode>,
 )
